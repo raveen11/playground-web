@@ -3,6 +3,7 @@ import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import EngineeringSection from "@/components/portfolio/EngineeringSection";
 import EngineeringLabs from "@/components/portfolio/EngineeringLabs";
+import SystemHighlights from "@/components/portfolio/SystemHighlights";
 import { IconZap } from "@/components/portfolio/Icons";
 
 export const metadata = {
@@ -17,41 +18,46 @@ export default function EngineeringPage() {
       <Navbar />
 
       <main className="pt-32 pb-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        <div className="portfolio-container space-y-12">
           {/* Header */}
           <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-400 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] uppercase tracking-wider">
               <span>Technical Documentation</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--foreground)]">
-              Engineering Architecture & Systems Design
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--foreground)]">
+              Engineering Architecture &amp; Systems Design
             </h1>
-            <p className="text-base text-[var(--muted)] leading-relaxed">
+            <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
               A comprehensive breakdown of how Playground Web multiplexes real-time data, manages
               multi-tenant relational schemas, and executes RAG vector retrieval pipelines.
             </p>
           </div>
+        </div>
 
-          {/* Architecture Visualizer & Principles */}
-          <EngineeringSection />
+        {/* Architecture Visualizer & Principles */}
+        <EngineeringSection />
 
-          {/* Labs */}
-          <EngineeringLabs />
+        {/* Labs */}
+        <EngineeringLabs />
 
-          {/* Call to action */}
-          <div className="p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="space-y-1">
-              <h2 className="text-lg font-bold text-[var(--foreground)]">
+        {/* System Highlights */}
+        <SystemHighlights />
+
+        {/* Call to action */}
+        <div className="portfolio-container pt-12">
+          <div className="p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl shadow-black/10">
+            <div className="space-y-1.5">
+              <h2 className="text-xl font-bold text-[var(--foreground)]">
                 Ready to test the architecture live?
               </h2>
-              <p className="text-xs text-[var(--muted)]">
-                Launch the collaborative workspace and observe WebSocket multiplexing in real time.
+              <p className="text-sm text-[var(--muted)]">
+                Sign in and launch the collaborative workspace to observe WebSocket multiplexing in real time.
               </p>
             </div>
 
             <Link
               href="/playground"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-medium text-xs transition-colors shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all shrink-0 whitespace-nowrap"
             >
               <IconZap className="w-4 h-4" />
               <span>Launch Playground Workspace</span>

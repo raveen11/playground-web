@@ -19,6 +19,7 @@ export default function PlaygroundSection() {
         "Full collaborative workspace featuring real-time drag-and-drop boards, multi-user presence cursors, instant chat with typing indicators, and shared scratchpad documents.",
       route: "/playground",
       badge: "WebSocket Hub",
+      accentBorder: "hover:border-sky-500/50",
       icon: <IconLayers className="w-5 h-5 text-sky-400" />,
       actionText: "Open Kanban Workspace",
       features: ["Drag & Drop Cards", "Live Presence List", "Room Chat", "Paper Doc"],
@@ -30,6 +31,7 @@ export default function PlaygroundSection() {
         "Infinite node canvas built on React Flow with embedded multi-language Monaco editors. Write code collaboratively, arrange architectural nodes, and import local codebases.",
       route: "/whiteboard",
       badge: "React Flow + Monaco",
+      accentBorder: "hover:border-emerald-500/50",
       icon: <IconCode className="w-5 h-5 text-emerald-400" />,
       actionText: "Launch Code Canvas",
       features: ["Infinite Zoom/Pan", "Monaco Syntax", "Live Sync", "Node Palette"],
@@ -41,6 +43,7 @@ export default function PlaygroundSection() {
         "Interactive document knowledge base. Upload technical specifications and markdown guides, query with natural language, and retrieve AI answers grounded in your documentation.",
       route: "/document",
       badge: "OpenAI + Vector RAG",
+      accentBorder: "hover:border-purple-500/50",
       icon: <IconSparkles className="w-5 h-5 text-purple-400" />,
       actionText: "Explore Document RAG",
       features: ["File Vectorization", "Semantic Search", "Context QA", "Markdown View"],
@@ -52,45 +55,47 @@ export default function PlaygroundSection() {
         "Import directory trees from your local machine via the File System Access API. Parses folder hierarchies and generates interactive visual node trees.",
       route: "/random",
       badge: "File System API",
+      accentBorder: "hover:border-amber-500/50",
       icon: <IconFolder className="w-5 h-5 text-amber-400" />,
       actionText: "Try Folder Importer",
       features: ["Local File Access", "Recursive Tree AST", "File Preview", "Node Graphs"],
     },
     {
-      title: "2D Physics & Canvas Lab",
-      category: "Interactive Simulation",
+      title: "Multiplayer Card Match Lab",
+      category: "Realtime State Machine",
       description:
-        "Experimental HTML5 2D canvas simulation testing state update loops, delta-time calculation, physics velocity, and responsive viewport coordinate transforms.",
+        "Turn-based multiplayer card room testing synchronized room lobbies, live player presence, server-relayed actions, and deterministic pile resolution.",
       route: "/game",
-      badge: "HTML5 Canvas Engine",
+      badge: "WebSocket Room Engine",
+      accentBorder: "hover:border-rose-500/50",
       icon: <IconActivity className="w-5 h-5 text-rose-400" />,
-      actionText: "Play Canvas Simulation",
-      features: ["Game Loop", "Collision Math", "Viewport Scaling", "State Machine"],
+      actionText: "Launch Game Lobby",
+      features: ["Lobby Rooms", "Turn Rules", "Live Presence", "Deck Sync"],
     },
   ];
 
   return (
-    <section id="playground" className="py-20 border-t border-[var(--border)] relative bg-[var(--card)]/30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="playground" className="py-20 border-t border-[var(--border)] relative bg-[var(--surface)]">
+      <div className="portfolio-container">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-400 uppercase tracking-wider">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="space-y-3 max-w-3xl">
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] uppercase tracking-wider">
               <span>06.</span>
               <span>Interactive Engineering Laboratory</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">
               Explore My Playground
             </h2>
-            <p className="text-sm text-[var(--muted)] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
               An interactive environment where I experiment with realtime collaboration, editors,
-              AI retrieval, data synchronization, and full-stack systems. Click any module below to test it live.
+              AI retrieval, data synchronization, and full-stack systems. Sign in to launch any live workspace module.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono shrink-0 self-start lg:self-auto">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>Interactive Sandbox Active</span>
+            <span>Auth-Protected Live Sandbox</span>
           </div>
         </div>
 
@@ -99,51 +104,51 @@ export default function PlaygroundSection() {
           {interactiveModules.map((item) => (
             <div
               key={item.title}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 hover:border-sky-500/50 hover:bg-[var(--card-hover)] transition-all flex flex-col justify-between shadow-lg"
+              className={`group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 ${item.accentBorder} hover:bg-[var(--card-hover)] transition-all flex flex-col justify-between shadow-lg shadow-black/10`}
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-xl bg-[var(--code-bg)] border border-[var(--border)]">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
                     {item.icon}
                   </div>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--code-bg)] text-[var(--muted)]">
+                  <span className="text-[11px] font-mono px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] whitespace-nowrap">
                     {item.badge}
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] mb-1">
                     {item.category}
                   </div>
-                  <h3 className="text-base font-bold text-[var(--foreground)] group-hover:text-sky-400 transition-colors">
+                  <h3 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs text-[var(--muted)] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Features list */}
-                <div className="grid grid-cols-2 gap-1.5 pt-2">
+                <div className="grid grid-cols-2 gap-2 pt-2">
                   {item.features.map((feat) => (
                     <span
                       key={feat}
-                      className="text-[10px] font-mono text-[var(--muted)] flex items-center gap-1"
+                      className="text-xs font-mono text-[var(--muted)] flex items-center gap-1.5"
                     >
-                      <span className="text-sky-400">•</span> {feat}
+                      <span className="text-[var(--accent)]">•</span> {feat}
                     </span>
                   ))}
                 </div>
               </div>
 
               {/* Action Button */}
-              <div className="pt-6 mt-4 border-t border-[var(--border)]">
+              <div className="pt-6 mt-5 border-t border-[var(--border)]">
                 <Link
                   href={item.route}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--code-bg)] border border-[var(--border)] group-hover:border-sky-500/40 group-hover:bg-sky-500/10 text-xs font-mono font-semibold text-[var(--foreground)] group-hover:text-sky-400 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-sm font-semibold text-[var(--accent)] hover:bg-gradient-to-r hover:from-sky-500 hover:to-indigo-500 hover:text-white hover:border-transparent transition-all whitespace-nowrap"
                 >
                   <span>{item.actionText}</span>
-                  <IconArrowUpRight className="w-3.5 h-3.5" />
+                  <IconArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
