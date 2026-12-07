@@ -71,7 +71,7 @@ export default function ExperienceSection() {
                         <span className="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
                           {item.period}
                         </span>
-                        <span className="px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                        <span className="px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-600/30 dark:border-emerald-500/30">
                           {item.type}
                         </span>
                       </div>

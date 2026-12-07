@@ -35,7 +35,7 @@ export default function ProjectsSection() {
       tags: ["React Flow", "Monaco Editor", "WebSockets", "AST Tree"],
       link: "/whiteboard",
       github: "https://github.com/raveen11/playground-web",
-      icon: <IconCode className="w-5 h-5 text-emerald-400" />,
+      icon: <IconCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
       highlight: "Infinite Canvas + Monaco",
     },
     {
@@ -46,7 +46,7 @@ export default function ProjectsSection() {
       tags: ["OpenAI API", "Vector Embeddings", "PostgreSQL", "Markdown GFM"],
       link: "/document",
       github: "https://github.com/raveen11/playground-web",
-      icon: <IconSparkles className="w-5 h-5 text-purple-400" />,
+      icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
       highlight: "Vector Search & Retrieval",
     },
     {
@@ -57,7 +57,7 @@ export default function ProjectsSection() {
       tags: ["Node.js", "WebSockets", "Zod Validation", "Event Emitters"],
       link: "/playground",
       github: "https://github.com/raveen11/playground-web",
-      icon: <IconNetwork className="w-5 h-5 text-sky-400" />,
+      icon: <IconNetwork className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
       highlight: "Single-Pipe Multi-Room",
     },
     {
@@ -68,7 +68,7 @@ export default function ProjectsSection() {
       tags: ["Express", "Prisma ORM", "PostgreSQL", "JWT & Cookies"],
       link: "/company/users",
       github: "https://github.com/raveen11/playground-web",
-      icon: <IconShield className="w-5 h-5 text-amber-400" />,
+      icon: <IconShield className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
       highlight: "Role-Based Access Control",
     },
     {
@@ -79,7 +79,7 @@ export default function ProjectsSection() {
       tags: ["TypeScript", "File System API", "Recursive AST", "Tree View"],
       link: "/random",
       github: "https://github.com/raveen11/playground-web",
-      icon: <IconFolder className="w-5 h-5 text-rose-400" />,
+      icon: <IconFolder className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
       highlight: "Directory to Node Graph",
     },
     {
@@ -90,7 +90,7 @@ export default function ProjectsSection() {
       tags: ["WebSockets", "Presence", "State Machine", "TypeScript"],
       link: "/game",
       github: "https://github.com/raveen11/playground-web",
-      icon: <IconCode className="w-5 h-5 text-cyan-400" />,
+      icon: <IconCode className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
       highlight: "Realtime Room Game",
     },
   ];
@@ -127,7 +127,7 @@ export default function ProjectsSection() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold border transition-all whitespace-nowrap ${
                   activeCategory === cat
-                    ? "bg-gradient-to-r from-sky-500 to-indigo-500 text-white border-transparent shadow-md shadow-sky-500/20"
+                    ? "bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 text-white border-transparent shadow-md shadow-sky-600/20"
                     : "border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent-border)]"
                 }`}
               >
@@ -181,7 +181,7 @@ export default function ProjectsSection() {
                 <div className="pt-4 border-t border-[var(--border)] flex items-center gap-3">
                   <Link
                     href={project.link}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-xs font-mono font-semibold text-[var(--accent)] hover:bg-sky-500 hover:text-white transition-all whitespace-nowrap"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600/10 dark:bg-sky-500/15 border border-sky-600/30 dark:border-sky-500/30 text-xs font-mono font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-600 hover:text-white dark:hover:bg-sky-500 dark:hover:text-white transition-all whitespace-nowrap"
                   >
                     <span>Launch App</span>
                     <IconArrowUpRight className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ export default function ProjectsSection() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-mono font-semibold text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--muted-dark)] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-mono font-semibold text-[var(--foreground)] hover:border-[var(--accent)] hover:bg-[var(--card-hover)] transition-colors whitespace-nowrap"
                   >
                     <IconGithub className="w-3.5 h-3.5" />
                     <span>Source</span>

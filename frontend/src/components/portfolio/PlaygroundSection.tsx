@@ -20,7 +20,7 @@ export default function PlaygroundSection() {
       route: "/playground",
       badge: "WebSocket Hub",
       accentBorder: "hover:border-sky-500/50",
-      icon: <IconLayers className="w-5 h-5 text-sky-400" />,
+      icon: <IconLayers className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
       actionText: "Open Kanban Workspace",
       features: ["Drag & Drop Cards", "Live Presence List", "Room Chat", "Paper Doc"],
     },
@@ -32,7 +32,7 @@ export default function PlaygroundSection() {
       route: "/whiteboard",
       badge: "React Flow + Monaco",
       accentBorder: "hover:border-emerald-500/50",
-      icon: <IconCode className="w-5 h-5 text-emerald-400" />,
+      icon: <IconCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
       actionText: "Launch Code Canvas",
       features: ["Infinite Zoom/Pan", "Monaco Syntax", "Live Sync", "Node Palette"],
     },
@@ -44,7 +44,7 @@ export default function PlaygroundSection() {
       route: "/document",
       badge: "OpenAI + Vector RAG",
       accentBorder: "hover:border-purple-500/50",
-      icon: <IconSparkles className="w-5 h-5 text-purple-400" />,
+      icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
       actionText: "Explore Document RAG",
       features: ["File Vectorization", "Semantic Search", "Context QA", "Markdown View"],
     },
@@ -56,7 +56,7 @@ export default function PlaygroundSection() {
       route: "/random",
       badge: "File System API",
       accentBorder: "hover:border-amber-500/50",
-      icon: <IconFolder className="w-5 h-5 text-amber-400" />,
+      icon: <IconFolder className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
       actionText: "Try Folder Importer",
       features: ["Local File Access", "Recursive Tree AST", "File Preview", "Node Graphs"],
     },
@@ -68,7 +68,7 @@ export default function PlaygroundSection() {
       route: "/game",
       badge: "WebSocket Room Engine",
       accentBorder: "hover:border-rose-500/50",
-      icon: <IconActivity className="w-5 h-5 text-rose-400" />,
+      icon: <IconActivity className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
       actionText: "Launch Game Lobby",
       features: ["Lobby Rooms", "Turn Rules", "Live Presence", "Deck Sync"],
     },
@@ -93,8 +93,8 @@ export default function PlaygroundSection() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono shrink-0 self-start lg:self-auto">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-600/30 dark:border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono shrink-0 self-start lg:self-auto">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
             <span>Auth-Protected Live Sandbox</span>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function PlaygroundSection() {
               <div className="pt-6 mt-5 border-t border-[var(--border)]">
                 <Link
                   href={item.route}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-sm font-semibold text-[var(--accent)] hover:bg-gradient-to-r hover:from-sky-500 hover:to-indigo-500 hover:text-white hover:border-transparent transition-all whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600/10 dark:bg-sky-500/15 border border-sky-600/30 dark:border-sky-500/30 text-sm font-semibold text-sky-700 dark:text-sky-300 hover:bg-gradient-to-r hover:from-sky-600 hover:to-indigo-600 dark:hover:from-sky-500 dark:hover:to-indigo-500 hover:text-white hover:border-transparent transition-all whitespace-nowrap"
                 >
                   <span>{item.actionText}</span>
                   <IconArrowUpRight className="w-4 h-4" />

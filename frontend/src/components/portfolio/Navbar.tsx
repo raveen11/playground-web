@@ -20,6 +20,7 @@ export default function Navbar() {
   const [isLightMode, setIsLightMode] = useState(false);
 
   useEffect(() => {
+    setIsLightMode(document.documentElement.classList.contains("light-theme"));
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
@@ -115,7 +116,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/playground"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white shadow-md shadow-sky-500/20 transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:from-sky-500 hover:to-indigo-500 dark:hover:from-sky-400 dark:hover:to-indigo-400 text-white shadow-md shadow-sky-600/20 transition-all whitespace-nowrap shrink-0"
           >
             <IconZap className="w-3.5 h-3.5" />
             <span>Open Playground</span>
@@ -178,7 +179,7 @@ export default function Navbar() {
             <Link
               href="/playground"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
             >
               <IconZap className="w-4 h-4" />
               <span>Playground</span>

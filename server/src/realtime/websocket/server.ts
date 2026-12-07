@@ -174,6 +174,7 @@ async function handleJoinMessage(
     userId: data.userId,
     name: data.name,
     role,
+    userData: data.userData ?? null,
   });
 
   const state = loadBoardState(data.boardId);

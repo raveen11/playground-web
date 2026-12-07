@@ -61,10 +61,10 @@ socket.on("presence:update", syncActiveCollaborators);`,
   ];
 
   const stats = [
-    { value: "4+ Years", label: "Production Engineering", accent: "text-sky-400" },
-    { value: "Team Lead", label: "Frontend @ Treeleaf", accent: "text-indigo-400" },
-    { value: "5 Live Labs", label: "Interactive Playground", accent: "text-emerald-400" },
-    { value: "Full-Stack", label: "Realtime + AI / RAG", accent: "text-amber-400" },
+    { value: "4+ Years", label: "Production Engineering", accent: "text-sky-600 dark:text-sky-400" },
+    { value: "Team Lead", label: "Frontend @ Treeleaf", accent: "text-indigo-600 dark:text-indigo-400" },
+    { value: "5 Live Labs", label: "Interactive Playground", accent: "text-emerald-600 dark:text-emerald-400" },
+    { value: "Full-Stack", label: "Realtime + AI / RAG", accent: "text-amber-600 dark:text-amber-400" },
   ];
 
   const handleCopy = () => {
@@ -85,9 +85,9 @@ socket.on("presence:update", syncActiveCollaborators);`,
           {/* Left Column: Bio & Calls to Action */}
           <div className="lg:col-span-6 space-y-7">
             {/* Availability status badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for engineering leadership & full-stack roles</span>
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono border border-emerald-600/30 dark:border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+              <span>Available for engineering leadership &amp; full-stack roles</span>
             </div>
 
             {/* Main Headings */}
@@ -117,7 +117,7 @@ socket.on("presence:update", syncActiveCollaborators);`,
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <a
                 href="#projects"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-semibold text-sm hover:opacity-90 transition-all shadow-lg shadow-black/15 whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 font-semibold text-sm transition-all shadow-lg shadow-black/15 whitespace-nowrap"
               >
                 <span>Explore My Work</span>
                 <IconArrowRight className="w-4 h-4" />
@@ -125,7 +125,7 @@ socket.on("presence:update", syncActiveCollaborators);`,
 
               <Link
                 href="/playground"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition-all whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:from-sky-500 hover:to-indigo-500 dark:hover:from-sky-400 dark:hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-600/25 transition-all whitespace-nowrap"
               >
                 <IconZap className="w-4 h-4" />
                 <span>Launch Playground</span>

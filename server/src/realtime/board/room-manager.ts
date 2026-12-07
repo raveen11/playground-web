@@ -11,7 +11,7 @@ export interface ClientMeta {
   boardId: string;
   cursor: { x: number; y: number } | null;
   lastSeen: number;
-  userData: any;
+  userData?: any;
 }
 
 export class RoomManager {

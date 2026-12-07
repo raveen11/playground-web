@@ -19,7 +19,7 @@ export default function SystemHighlights() {
       id: "auth",
       title: "Multi-Tenant Auth & RBAC",
       subtitle: "Security & Tenant Isolation",
-      icon: <IconShield className="w-5 h-5 text-amber-400" />,
+      icon: <IconShield className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
       badge: "Edge + Express Guards",
       summary:
         "End-to-end session security combining Next.js Edge Middleware, AuthGuard role gates, HttpOnly JWT access/refresh cookies, and Express route-level authorization.",
@@ -36,7 +36,7 @@ export default function SystemHighlights() {
       id: "realtime",
       title: "WebSocket Room Multiplexing",
       subtitle: "Low-Latency Collaboration",
-      icon: <IconNetwork className="w-5 h-5 text-sky-400" />,
+      icon: <IconNetwork className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
       badge: "Single-Pipe Sync",
       summary:
         "One shared WebSocket connection per browser session multiplexes Kanban drag-and-drop updates, active presence avatars, typing indicators, and collaborative notes.",
@@ -53,7 +53,7 @@ export default function SystemHighlights() {
       id: "rag",
       title: "Vector RAG Document Engine",
       subtitle: "AI & Semantic Retrieval",
-      icon: <IconSparkles className="w-5 h-5 text-purple-400" />,
+      icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
       badge: "pgvector + OpenAI",
       summary:
         "Upload Markdown or text documentation, chunk and embed content into Postgres vector columns, and ask grounded questions with numbered source citations.",
@@ -70,7 +70,7 @@ export default function SystemHighlights() {
       id: "canvas",
       title: "Infinite Collaborative Code Canvas",
       subtitle: "Developer Tooling UI",
-      icon: <IconCode className="w-5 h-5 text-emerald-400" />,
+      icon: <IconCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
       badge: "React Flow + Monaco",
       summary:
         "An infinite spatial workspace where draggable nodes host live Monaco code editors and imported project folder trees sync across collaborators.",
@@ -173,7 +173,7 @@ export default function SystemHighlights() {
                 <ul className="space-y-2.5">
                   {active.guarantees.map((g) => (
                     <li key={g} className="flex items-start gap-3 text-xs sm:text-sm text-[var(--foreground)]">
-                      <span className="mt-0.5 text-emerald-400 shrink-0">
+                      <span className="mt-0.5 text-emerald-600 dark:text-emerald-400 shrink-0">
                         <IconCheck className="w-4 h-4" />
                       </span>
                       <span className="leading-relaxed text-[var(--muted)]">{g}</span>
@@ -189,7 +189,7 @@ export default function SystemHighlights() {
               </span>
               <Link
                 href={active.ctaHref}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:from-sky-500 hover:to-indigo-500 dark:hover:from-sky-400 dark:hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-600/20 transition-all whitespace-nowrap"
               >
                 <span>{active.ctaLabel}</span>
                 <IconArrowUpRight className="w-4 h-4" />
