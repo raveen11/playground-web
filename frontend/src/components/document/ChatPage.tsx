@@ -490,6 +490,7 @@ export default function ChatPage({ documents }: ChatPageProps) {
       const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ question: trimmedQuestion }),
       });
 

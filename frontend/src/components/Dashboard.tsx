@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { PresenceUser } from "@kanban/shared";
 
 import Board from "@/components/board/Board";
@@ -21,57 +22,75 @@ type User = {
   email?: string;
 };
 
-const DEFAULT_BOARD_ID = "main-board";
-const ROLES: Role[] = ["viewer", "editor", "admin"];
+function mapAppUser(authUser: CompanyUser): User {
+  return {
+    userId: authUser.id,
+    name: authUser.name,
+    role:
+      authUser.role === "company_admin" || authUser.role === "super_admin"
+        ? "admin"
+        : "editor",
+    email: authUser.email,
+  };
+}
 
 export default function Dashboard({
   wsClient,
   wsConnected,
+  initialUser,
 }: {
   wsClient: WebSocketClient | null;
   wsConnected: boolean;
+  initialUser?: CompanyUser;
 }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [nameInput, setNameInput] = useState("");
-  const [roleInput, setRoleInput] = useState<Role>("editor");
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(
+    initialUser ? mapAppUser(initialUser) : null,
+  );
   const [presence, setPresence] = useState<PresenceUser[]>([]);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [companyUsers, setCompanyUsers] = useState<CompanyUser[]>([]);
   const [boards, setBoards] = useState<BoardData[]>([]);
-  const [activeBoardId, setActiveBoardId] = useState<string>(DEFAULT_BOARD_ID);
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [activeBoardId, setActiveBoardId] = useState<string>("");
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(
+    Boolean(initialUser),
+  );
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(!initialUser);
 
-  // 1. Check if user is already authenticated with backend
+  // 1. Check if user is already authenticated with backend when not passed from AuthGuard
   useEffect(() => {
+    if (initialUser) {
+      setUser(mapAppUser(initialUser));
+      setIsAuthenticated(true);
+      setLoading(false);
+      return;
+    }
+
     async function initUser() {
       try {
         const meRes = await api.auth.me();
         if (meRes?.user) {
-          setUser({
-            userId: meRes.user.id,
-            name: meRes.user.name,
-            role: (meRes.user.role === "company_admin" || meRes.user.role === "super_admin"
-              ? "admin"
-              : "editor") as Role,
-            email: meRes.user.email,
-          });
+          setUser(mapAppUser(meRes.user));
           setIsAuthenticated(true);
+        } else {
+          router.replace("/login?redirect=%2Fplayground");
         }
       } catch {
-        // Not authenticated yet
         setIsAuthenticated(false);
+        router.replace("/login?redirect=%2Fplayground");
       } finally {
         setLoading(false);
       }
     }
 
     initUser();
-  } , []);
+  }, [initialUser, router]);
 
-  // 2. Load boards and company users from PostgreSQL
+  // 2. Load boards and company users from PostgreSQL once authenticated
   useEffect(() => {
+    if (!user) return;
+
     async function loadData() {
       try {
         const boardList = await api.boards.list();
@@ -87,7 +106,7 @@ export default function Dashboard({
         const users = await api.company.listUsers();
         setCompanyUsers(users);
       } catch {
-        // Silently fail if unauthenticated
+        // Silently fail if user lacks permission
       }
     }
 
@@ -96,7 +115,7 @@ export default function Dashboard({
 
   // 3. Load chat messages from PostgreSQL when active board is chosen
   useEffect(() => {
-    if (!activeBoardId) return;
+    if (!user || !activeBoardId) return;
     api.chat
       .listMessages(activeBoardId)
       .then((msgs) => {
@@ -112,7 +131,7 @@ export default function Dashboard({
         );
       })
       .catch(() => setChatMessages([]));
-  }, [activeBoardId]);
+  }, [user, activeBoardId]);
 
   // One room join for the active board
   useRoomJoin(wsClient, wsConnected, user, activeBoardId);
@@ -131,21 +150,6 @@ export default function Dashboard({
     return () => unsubs.forEach((u) => u());
   }, [wsClient]);
 
-  const handleGuestJoin = () => {
-    if (!nameInput.trim()) {
-      setError("Please enter your name.");
-      return;
-    }
-
-    const nextUser: User = {
-      userId: crypto.randomUUID(),
-      name: nameInput.trim(),
-      role: roleInput,
-    };
-    setUser(nextUser);
-    setError(null);
-  };
-
   const handleLogout = async () => {
     try {
       await api.auth.logout();
@@ -154,86 +158,14 @@ export default function Dashboard({
     }
     setUser(null);
     setIsAuthenticated(false);
+    router.replace("/login");
+    router.refresh();
   };
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <main className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-600 text-sm">
         Initializing workspace...
-      </main>
-    );
-  }
-
-  if (!user) {
-    return (
-      <main className="min-h-screen bg-slate-50 px-6 py-8 text-slate-900">
-        <div className="mx-auto flex max-w-lg flex-col gap-8 rounded-[32px] border border-slate-200 bg-white p-10 shadow-lg">
-          <div>
-            <div className="flex items-center justify-between">
-              <h1 className="text-2xl font-bold text-slate-900">
-                Realtime Workspace
-              </h1>
-              <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-                Prisma + PostgreSQL
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-slate-600">
-              Sign in with your company account or continue as a guest collaborator.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-blue-50/70 p-4 text-xs text-blue-800 border border-blue-100 flex items-center justify-between">
-            <span>Already have an account?</span>
-            <Link
-              href="/login"
-              className="rounded-xl bg-blue-600 px-4 py-1.5 font-semibold text-white transition hover:bg-blue-700"
-            >
-              Log in
-            </Link>
-          </div>
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-200" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-slate-400">Or guest join</span>
-            </div>
-          </div>
-
-          <div className="grid gap-4">
-            <label className="grid gap-1.5 text-xs font-semibold text-slate-700">
-              Your Name
-              <input
-                value={nameInput}
-                onChange={(e) => setNameInput(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-slate-400"
-                placeholder="e.g. Alex Smith"
-              />
-            </label>
-            <label className="grid gap-1.5 text-xs font-semibold text-slate-700">
-              Role
-              <select
-                value={roleInput}
-                onChange={(e) => setRoleInput(e.target.value as Role)}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-slate-400"
-              >
-                {ROLES.map((role) => (
-                  <option key={role} value={role}>
-                    {role.charAt(0).toUpperCase() + role.slice(1)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              onClick={handleGuestJoin}
-              className="mt-2 rounded-2xl bg-slate-900 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-            >
-              Continue to Workspace
-            </button>
-            {error ? <p className="text-xs text-rose-600">{error}</p> : null}
-          </div>
-        </div>
       </main>
     );
   }
@@ -327,7 +259,7 @@ export default function Dashboard({
           ) : null}
         </section>
 
-        {wsClient ? (
+        {wsClient && activeBoardId ? (
           <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             {/* Main Content: Kanban Board & Shared Collaborative Doc */}
             <div className="space-y-6">

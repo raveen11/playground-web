@@ -13,14 +13,19 @@ import { createCompanyUserSchema } from "../schemas/auth.schemas.js";
 
 export const companyRouter: ExpressRouter = Router();
 
+companyRouter.use(requireAuth);
+
 companyRouter.get("/users", getCompanyUsers);
 
 companyRouter.post(
   "/users",
-  requireAuth,
-  requireRole("company_admin"),
+  requireRole("company_admin", "super_admin"),
   validateBody(createCompanyUserSchema),
   createCompanyUser,
 );
 
-companyRouter.patch("/users/:id/accept-invite", requireAuth, manuallAcceptUser);
+companyRouter.patch(
+  "/users/:id/accept-invite",
+  requireRole("company_admin", "super_admin"),
+  manuallAcceptUser,
+);

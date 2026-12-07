@@ -1,17 +1,27 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/apiClient";
 import { config } from "../../../config";
 
-export default function LoginPage() {
+function getSafeRedirectPath(raw: string | null): string {
+  if (raw && raw.startsWith("/") && !raw.startsWith("//")) {
+    return raw;
+  }
+  return "/playground";
+}
+
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const redirectTo = getSafeRedirectPath(searchParams.get("redirect"));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,7 +30,8 @@ export default function LoginPage() {
 
     try {
       await api.auth.login({ email, password });
-      router.push("/");
+      router.push(redirectTo);
+      router.refresh();
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message || "Failed to login");
@@ -33,19 +44,28 @@ export default function LoginPage() {
   };
 
   const handleLoginWithGoogle = () => {
-    window.location.href =
-      `${config.API_URL}/api/auth/google`;
-  }
+    window.location.href = `${config.API_URL}/api/auth/google`;
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
       <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden p-8 border border-gray-100 dark:border-gray-700 transition-all">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+          >
+            <span>←</span>
+            <span>Back to Portfolio</span>
+          </Link>
+        </div>
+
         <div className="text-center mb-8">
           <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
             Welcome back
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Please sign in to your account
+            Please sign in to access your workspace
           </p>
         </div>
 
@@ -109,8 +129,12 @@ export default function LoginPage() {
           </div>
         </form>
 
-        <div>
-          <button onClick={handleLoginWithGoogle}>
+        <div className="mt-4">
+          <button
+            type="button"
+            onClick={handleLoginWithGoogle}
+            className="w-full flex justify-center py-2.5 px-4 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
+          >
             Login With Google
           </button>
         </div>
@@ -128,5 +152,19 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 text-sm text-gray-500">
+          Loading login...
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }

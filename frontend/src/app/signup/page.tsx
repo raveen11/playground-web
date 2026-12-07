@@ -28,7 +28,8 @@ export default function SignupPage() {
 
     try {
       await api.auth.signup(formData);
-      router.push("/login");
+      router.push("/playground");
+      router.refresh();
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message || "Failed to create account");

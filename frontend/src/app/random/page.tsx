@@ -1,10 +1,11 @@
 "use client";
 
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { ImportedProject, ProjectNode } from "@/components/whiteboard/folderImporter";
 import { importFolder } from "@/components/whiteboard/folderImporter";
 import { useState } from "react";
 
-export default function Random() {
+function FolderImporterContent() {
     const [project, setProject] = useState<ImportedProject | null>(null)
 
     const [selectedNode, setSelectedNode] = useState<string | null>(null)
@@ -68,5 +69,13 @@ export default function Random() {
                 {project?.children.map(child => renderChildern(child))}
             </ol>
         </div>
+    );
+}
+
+export default function Random() {
+    return (
+        <AuthGuard>
+            <FolderImporterContent />
+        </AuthGuard>
     );
 }

@@ -296,9 +296,10 @@ export const googleCallback: RequestHandler = async (req, res) => {
     //   user: publicUser(user),
     // });
 
-    return res.redirect(
-      `${process.env.FRONTEND_URL}/`
-    );
+    const frontendUrl =
+      process.env.FRONTEND_URL || process.env.APP_URL || "http://localhost:3003";
+
+    return res.redirect(`${frontendUrl.replace(/\/+$/, "")}/playground`);
     // Continue below...
   } catch (error) {
     console.error("Google OAuth error:", error);

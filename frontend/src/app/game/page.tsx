@@ -1,10 +1,11 @@
 "use client";
 
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { useWebSocket } from "@/components/WebSocketProvider";
-import { api } from "@/lib/apiClient";
+import { type CompanyUser } from "@/lib/apiClient";
 import { useRoomJoin } from "@/websocket";
 import { PresenceUser } from "@kanban/shared";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Role = "viewer" | "editor" | "admin";
 
@@ -74,11 +75,19 @@ const createRandomDeck = (userId: string): WrestlingCard[] => {
         }));
 };
 
-export default function GamePage() {
+function GameWorkspace({ authUser }: { authUser: CompanyUser }) {
     const { client, connected } = useWebSocket();
 
-    const [user, setUser] = useState<User | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [user] = useState<User>(() => ({
+        userId: authUser.id,
+        name: authUser.name,
+        role:
+            authUser.role === "company_admin" || authUser.role === "super_admin"
+                ? "admin"
+                : "editor",
+        email: authUser.email,
+        usersList: createRandomDeck(authUser.id),
+    }));
     const [presence, setPresence] = useState<PresenceUser[]>([]);
     const [error, setError] = useState<string | null>(null);
 
@@ -91,38 +100,6 @@ export default function GamePage() {
         lastThrow: null,
         winner: null,
     });
-
-    // ---------------------------------------------------------
-    // Authentication
-    // ---------------------------------------------------------
-
-    useEffect(() => {
-        async function initUser() {
-            try {
-                const meRes = await api.auth.me();
-
-                if (meRes?.user) {
-                    setUser({
-                        userId: meRes.user.id,
-                        name: meRes.user.name,
-                        role:
-                            meRes.user.role === "company_admin" ||
-                                meRes.user.role === "super_admin"
-                                ? "admin"
-                                : "editor",
-                        email: meRes.user.email,
-                        usersList: createRandomDeck(meRes.user.id),
-                    });
-                }
-            } catch {
-                setUser(null);
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        initUser();
-    }, []);
 
     useRoomJoin(client, connected, user, activeLobbyId);
 
@@ -316,26 +293,6 @@ export default function GamePage() {
             setError(null);
         }
     };
-
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-                <p className="text-slate-600 text-sm">
-                    Initializing Game...
-                </p>
-            </div>
-        );
-    }
-
-    if (!user) {
-        return (
-            <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-                <p className="text-slate-600 text-sm">
-                    Please log in from the main dashboard first.
-                </p>
-            </div>
-        );
-    }
 
     return (
         <div className="min-h-screen bg-slate-100 p-6">
@@ -550,5 +507,13 @@ export default function GamePage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+export default function GamePage() {
+    return (
+        <AuthGuard>
+            {(user) => <GameWorkspace authUser={user} />}
+        </AuthGuard>
     );
 }

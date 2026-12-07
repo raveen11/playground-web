@@ -111,6 +111,19 @@ export default function Navbar() {
             <span>Resume</span>
             <IconArrowUpRight className="w-3 h-3 text-[var(--muted)]" />
           </Link>
+          <Link
+            href="/playground"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500 text-slate-950 hover:bg-sky-400 transition-colors"
+          >
+            <span>Playground</span>
+            <IconArrowUpRight className="w-3 h-3" />
+          </Link>
+          <Link
+            href="/login"
+            className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors"
+          >
+            Sign in
+          </Link>
           <button
             type="button"
             onClick={toggleTheme}

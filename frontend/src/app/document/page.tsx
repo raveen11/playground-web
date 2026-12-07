@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useEffect, useState } from "react";
 import ChatPage from "@/components/document/ChatPage";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { API_BASE_URL } from "@/lib/config";
 
 type Document = {
@@ -17,14 +18,16 @@ type Document = {
   content: string;
 };
 
-export default function DocumentsPage() {
+function DocumentsWorkspace() {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchDocuments() {
       try {
-        const response = await fetch(`${API_BASE_URL}/documents`);
+        const response = await fetch(`${API_BASE_URL}/documents`, {
+          credentials: "include",
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch documents");
@@ -113,5 +116,13 @@ export default function DocumentsPage() {
       </div>
       </div>
     </div>
+  );
+}
+
+export default function DocumentsPage() {
+  return (
+    <AuthGuard>
+      <DocumentsWorkspace />
+    </AuthGuard>
   );
 }

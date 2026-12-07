@@ -7,6 +7,7 @@ import {
   moveTicket,
   deleteTicket,
 } from "../controllers/ticket.controller.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 import { validateBody } from "../middleware/validate.middleware.js";
 import {
   createTicketSchema,
@@ -15,6 +16,8 @@ import {
 } from "../schemas/board.schemas.js";
 
 export const ticketRouter: ExpressRouter = Router();
+
+ticketRouter.use(requireAuth);
 
 ticketRouter.get("/board/:boardId", listTickets);
 ticketRouter.post("/", validateBody(createTicketSchema), createTicket);

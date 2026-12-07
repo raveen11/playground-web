@@ -1,6 +1,7 @@
 "use client";
 
 import Dashboard from "@/components/Dashboard";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { useWebSocket } from "@/components/WebSocketProvider";
 
 /**
@@ -11,5 +12,11 @@ import { useWebSocket } from "@/components/WebSocketProvider";
 export default function PlaygroundPage() {
   const { client, connected } = useWebSocket();
 
-  return <Dashboard wsClient={client} wsConnected={connected} />;
+  return (
+    <AuthGuard>
+      {(user) => (
+        <Dashboard wsClient={client} wsConnected={connected} initialUser={user} />
+      )}
+    </AuthGuard>
+  );
 }

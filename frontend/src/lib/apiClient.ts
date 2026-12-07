@@ -172,6 +172,11 @@ export const api = {
         method: "POST",
       }),
 
+    refresh: () =>
+      fetchApi<{ user: CompanyUser }>("/auth/refresh", {
+        method: "POST",
+      }),
+
     me: (token?: string) =>
       fetchApi<{ user: CompanyUser }>("/auth/me", {
         method: "GET",

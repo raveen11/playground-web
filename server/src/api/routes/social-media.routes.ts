@@ -5,6 +5,7 @@ import {
   updateSocialMedia,
   deleteSocialMedia,
 } from "../controllers/social-media.controller.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 import { validateBody } from "../middleware/validate.middleware.js";
 import {
   createSocialMediaSchema,
@@ -12,6 +13,8 @@ import {
 } from "../schemas/board.schemas.js";
 
 export const socialMediaRouter: ExpressRouter = Router();
+
+socialMediaRouter.use(requireAuth);
 
 socialMediaRouter.get("/", listSocialMedia);
 socialMediaRouter.post(

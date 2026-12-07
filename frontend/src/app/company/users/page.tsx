@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { api, CompanyUser } from "@/lib/apiClient";
 
-export default function CompanyUsersPage() {
+function CompanyUsersContent() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -48,10 +49,11 @@ export default function CompanyUsersPage() {
       await api.company.createUser({
         name: formData.name,
         email: formData.email,
-        password: 'password1',
+        password: formData.sendInvite ? undefined : formData.password,
         sendInvite: formData.sendInvite,
       });
-      console.log('ABCD---formData', formData)
+      const updatedUsers = await api.company.listUsers();
+      setCompanyUsers(updatedUsers);
       setSuccess(`User ${formData.email} added successfully!`);
       setFormData({ name: "", email: "", password: "", sendInvite: true });
     } catch (err: unknown) {
@@ -68,6 +70,8 @@ export default function CompanyUsersPage() {
   const handleAcceptInvite = async (id: string) => {
     try {
       await api.company.acceptInvite(id);
+      const updatedUsers = await api.company.listUsers();
+      setCompanyUsers(updatedUsers);
       setSuccess(`User ${id} accepted invite successfully!`);
     } catch (err: unknown) {
       if (err instanceof Error) {
@@ -225,5 +229,13 @@ export default function CompanyUsersPage() {
 
       </div>
     </div>
+  );
+}
+
+export default function CompanyUsersPage() {
+  return (
+    <AuthGuard allowedRoles={["company_admin", "super_admin"]}>
+      <CompanyUsersContent />
+    </AuthGuard>
   );
 }

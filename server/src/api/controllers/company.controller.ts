@@ -165,6 +165,14 @@ export const manuallAcceptUser: RequestHandler = async (req, res) => {
       return;
     }
 
+    if (
+      req.user?.role !== "super_admin" &&
+      existingUser.companyId !== req.user?.companyId
+    ) {
+      res.status(403).json({ message: "Insufficient permissions" });
+      return;
+    }
+
     if (existingUser.status === 'active') {
       res.status(400).json({ message: "User is already active" });
       return;

@@ -5,10 +5,13 @@ import {
   createChatMessage,
   deleteChatMessage,
 } from "../controllers/chat-message.controller.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 import { validateBody } from "../middleware/validate.middleware.js";
 import { createChatMessageSchema } from "../schemas/board.schemas.js";
 
 export const chatRouter: ExpressRouter = Router();
+
+chatRouter.use(requireAuth);
 
 // RAG document chat
 chatRouter.post("/", chatWithDocuments);

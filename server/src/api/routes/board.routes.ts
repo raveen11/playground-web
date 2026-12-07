@@ -7,6 +7,7 @@ import {
   deleteBoard,
   createColumn,
 } from "../controllers/board.controller.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 import { validateBody } from "../middleware/validate.middleware.js";
 import {
   createBoardSchema,
@@ -15,6 +16,8 @@ import {
 } from "../schemas/board.schemas.js";
 
 export const boardRouter: ExpressRouter = Router();
+
+boardRouter.use(requireAuth);
 
 boardRouter.get("/", listBoards);
 boardRouter.get("/:boardId", getBoard);
