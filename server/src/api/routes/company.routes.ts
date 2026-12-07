@@ -1,5 +1,9 @@
 import { Router, type Router as ExpressRouter } from "express";
-import { createCompanyUser } from "../controllers/company.controller.js";
+import {
+  createCompanyUser,
+  getCompanyUsers,
+  manuallAcceptUser,
+} from "../controllers/company.controller.js";
 import {
   requireAuth,
   requireRole,
@@ -9,10 +13,19 @@ import { createCompanyUserSchema } from "../schemas/auth.schemas.js";
 
 export const companyRouter: ExpressRouter = Router();
 
+companyRouter.use(requireAuth);
+
+companyRouter.get("/users", getCompanyUsers);
+
 companyRouter.post(
   "/users",
-  requireAuth,
-  requireRole("company_admin"),
+  requireRole("company_admin", "super_admin"),
   validateBody(createCompanyUserSchema),
   createCompanyUser,
+);
+
+companyRouter.patch(
+  "/users/:id/accept-invite",
+  requireRole("company_admin", "super_admin"),
+  manuallAcceptUser,
 );

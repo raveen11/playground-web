@@ -28,6 +28,7 @@ export default function UploadFile() {
         {
           method: "POST",
           body: formData,
+          credentials: "include",
         }
       );
 
@@ -65,6 +66,7 @@ export default function UploadFile() {
           headers: {
             "Content-Type": "application/json",
           },
+          credentials: "include",
           body: JSON.stringify({
             url: "https://www.ekbana.com/",
           }),

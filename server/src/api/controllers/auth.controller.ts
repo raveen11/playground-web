@@ -103,7 +103,7 @@ export const login: RequestHandler = async (req, res) => {
     const tokens = await createSessionTokens(user);
     setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
 
-    res.json({ user: publicUser(user) });
+    res.json({ user: publicUser(user), tokens });
   } catch (error) {
     console.error("Login failed:", error);
     res.status(500).json({ message: "Failed to login" });
@@ -262,7 +262,7 @@ export const googleCallback: RequestHandler = async (req, res) => {
           role: "company_admin",
           status: "active",
           // Google signup doesn't have a company yet
-          companyId: "a77e4cbf-6bee-4028-b2e8-4b404c27eb9f",
+          companyId: "b31a81fe-b5d0-4d7d-ad22-b428dffbe86b",
         },
       });
     }
@@ -296,9 +296,10 @@ export const googleCallback: RequestHandler = async (req, res) => {
     //   user: publicUser(user),
     // });
 
-    return res.redirect(
-      `${process.env.FRONTEND_URL}/`
-    );
+    const frontendUrl =
+      process.env.FRONTEND_URL || process.env.APP_URL || "http://localhost:3003";
+
+    return res.redirect(`${frontendUrl.replace(/\/+$/, "")}/playground`);
     // Continue below...
   } catch (error) {
     console.error("Google OAuth error:", error);

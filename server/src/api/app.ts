@@ -8,11 +8,16 @@ import { signupRouter } from "./routes/signup.routes.js";
 import { adminRouter } from "./routes/admin.routes.js";
 import { companyRouter } from "./routes/company.routes.js";
 import { invitesRouter } from "./routes/invites.routes.js";
+import { boardRouter } from "./routes/board.routes.js";
+import { columnRouter } from "./routes/column.routes.js";
+import { ticketRouter } from "./routes/ticket.routes.js";
+import { socialMediaRouter } from "./routes/social-media.routes.js";
 import { scrapeRouter } from "./routes/scrape.routes.js";
 
 const DEFAULT_ORIGINS = [
   "http://localhost:3000",
   "http://localhost:3003",
+  "http://localhost:8081",
   "https://playgroundweb.vercel.app",
 ];
 
@@ -52,10 +57,20 @@ export function createApp(): Express {
   app.use("/api/company", companyRouter);
   app.use("/api/invites", invitesRouter);
 
+  app.use("/api/boards", boardRouter);
+  app.use("/api/columns", columnRouter);
+  app.use("/api/tickets", ticketRouter);
+  app.use("/api/social-media", socialMediaRouter);
+
   app.use("/api/documents", documentsRouter);
   app.use("/api/chat", chatRouter);
 
   app.use("/api/scrape", scrapeRouter);
+
+  app.use((_req, res) => {
+    res.status(404).json({ message: "Route not found" });
+  });
+
   return app;
 }
 

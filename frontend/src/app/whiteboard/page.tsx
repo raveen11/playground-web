@@ -7,12 +7,15 @@
  * for synchronisation.
  */
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 
+import { AuthGuard } from "@/components/auth/AuthGuard";
+import { type CompanyUser } from "@/lib/apiClient";
 import { WS_URL } from "@/lib/config";
 
-// Monaco and React Flow are browser-only, so the canvas never renders on the server.//this is test
+// Monaco and React Flow are browser-only, so the canvas never renders on the server.
 const CodeCanvas = dynamic(
   () => import("../../components/whiteboard/CodeCanvas").then((module) => module.CodeCanvas),
   {
@@ -25,30 +28,13 @@ const CodeCanvas = dynamic(
   }
 );
 
-const USER_ID_STORAGE_KEY = "codeCanvasUserId";
 const DEFAULT_DOCUMENT_ID = "default-canvas";
 
-export default function WhiteboardPage() {
-  const [mounted, setMounted] = useState(false);
-  const [userId, setUserId] = useState("");
-  const [userName, setUserName] = useState("");
-  const [userNameInput, setUserNameInput] = useState("");
+function WhiteboardWorkspace({ authUser }: { authUser: CompanyUser }) {
+  const [userName, setUserName] = useState(authUser.name);
+  const [userNameInput, setUserNameInput] = useState(authUser.name);
   const [documentId, setDocumentId] = useState(DEFAULT_DOCUMENT_ID);
   const [isJoined, setIsJoined] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-
-    const saved = localStorage.getItem(USER_ID_STORAGE_KEY);
-    if (saved) {
-      setUserId(saved);
-      return;
-    }
-
-    const generated = `user-${crypto.randomUUID()}`;
-    setUserId(generated);
-    localStorage.setItem(USER_ID_STORAGE_KEY, generated);
-  }, []);
 
   // WS_URL is a build-time constant, so it is safe during SSR — no window access.
   const wsUrl = WS_URL;
@@ -63,12 +49,19 @@ export default function WhiteboardPage() {
     setIsJoined(true);
   };
 
-  if (!mounted) return null;
-
   if (!isJoined) {
     return (
-      <main className="grid h-screen place-items-center bg-slate-50 p-6">
+      <main className="grid h-screen place-items-center bg-slate-50 p-6 text-slate-900">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
+          <div className="mb-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+            >
+              <span>←</span>
+              <span>Back to Portfolio</span>
+            </Link>
+          </div>
           <h1 className="text-2xl font-bold text-slate-900">Collaborative Code Canvas</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Drop code editors onto an infinite canvas and type together in real time.
@@ -137,9 +130,17 @@ export default function WhiteboardPage() {
   return (
     <CodeCanvas
       documentId={documentId}
-      userId={userId}
+      userId={authUser.id}
       userName={userName}
       wsUrl={wsUrl}
     />
+  );
+}
+
+export default function WhiteboardPage() {
+  return (
+    <AuthGuard>
+      {(user) => <WhiteboardWorkspace authUser={user} />}
+    </AuthGuard>
   );
 }

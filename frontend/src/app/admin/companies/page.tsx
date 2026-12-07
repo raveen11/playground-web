@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { api } from "@/lib/apiClient";
 
-export default function AdminCompaniesPage() {
+function AdminCompaniesContent() {
   const [formData, setFormData] = useState({
     name: "",
     slug: "",
@@ -141,5 +142,13 @@ export default function AdminCompaniesPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AdminCompaniesPage() {
+  return (
+    <AuthGuard allowedRoles={["super_admin"]}>
+      <AdminCompaniesContent />
+    </AuthGuard>
   );
 }
