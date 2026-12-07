@@ -11,7 +11,7 @@ export default function EngineeringLabs() {
       tech: "Node.js ws, Custom Event Router, Zod schemas",
       learned:
         "Significantly reduced TCP handshake overhead, eliminated connection thrashing on page navigation, and simplified client lifecycle cleanup to a single disconnect listener.",
-      icon: <IconZap className="w-5 h-5 text-amber-400" />,
+      icon: <IconZap className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
     },
     {
       name: "RAG Chunking & Semantic Context Lab",
@@ -22,7 +22,7 @@ export default function EngineeringLabs() {
       tech: "OpenAI Embeddings, Postgres pgvector, Cosine Distance",
       learned:
         "Heading-aware semantic boundaries retain significantly higher answer accuracy for multi-step technical instructions compared to naive 500-token chunk splits.",
-      icon: <IconSparkles className="w-5 h-5 text-purple-400" />,
+      icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
     },
     {
       name: "Monaco React Flow State Sync Lab",
@@ -33,7 +33,7 @@ export default function EngineeringLabs() {
       tech: "React Flow, @monaco-editor/react, Debounced WS Diffs",
       learned:
         "Isolated Monaco rendering inside memoized custom node containers and debounced non-critical cursor position updates to avoid canvas layout thrashing.",
-      icon: <IconLayers className="w-5 h-5 text-emerald-400" />,
+      icon: <IconLayers className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
     },
     {
       name: "File System API & Directory AST Lab",
@@ -44,7 +44,7 @@ export default function EngineeringLabs() {
       tech: "Web File System Access API, Recursive Async Traversers",
       learned:
         "Yielding the main thread during deep folder traversal is essential to prevent UI freezing on codebases with over 2,000 files.",
-      icon: <IconTerminal className="w-5 h-5 text-sky-400" />,
+      icon: <IconTerminal className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
     },
   ];
 
@@ -103,7 +103,7 @@ export default function EngineeringLabs() {
                 </div>
 
                 <div className="pt-3 border-t border-[var(--border)]">
-                  <span className="font-mono font-semibold text-emerald-400">What I Learned: </span>
+                  <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">What I Learned: </span>
                   <span className="text-[var(--muted)] leading-relaxed">{exp.learned}</span>
                 </div>
               </div>

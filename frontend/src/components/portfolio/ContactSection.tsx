@@ -68,7 +68,7 @@ export default function ContactSection() {
             <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
               <a
                 href={`mailto:${email}`}
-                className="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm transition-all shadow-lg shadow-sky-500/20 whitespace-nowrap"
+                className="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:from-sky-500 hover:to-indigo-500 dark:hover:from-sky-400 dark:hover:to-indigo-400 text-white font-semibold text-sm transition-all shadow-lg shadow-sky-600/20 whitespace-nowrap"
               >
                 <IconMail className="w-4 h-4" />
                 <span>Send Direct Email</span>
@@ -81,8 +81,8 @@ export default function ContactSection() {
               >
                 {copied ? (
                   <>
-                    <IconCheck className="w-4 h-4 text-emerald-400" />
-                    <span className="text-emerald-400">Copied {email}</span>
+                    <IconCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-400">Copied {email}</span>
                   </>
                 ) : (
                   <span>Copy {email}</span>
@@ -167,7 +167,7 @@ export default function ContactSection() {
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <a
                 href={`mailto:${email}?subject=${formattedSubject}&body=${formattedBody}`}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-semibold text-sm hover:opacity-90 transition-opacity whitespace-nowrap"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 font-semibold text-sm transition-colors whitespace-nowrap"
               >
                 <IconMail className="w-4 h-4" />
                 <span>Open in Email Client</span>
@@ -179,8 +179,8 @@ export default function ContactSection() {
               >
                 {pitchCopied ? (
                   <>
-                    <IconCheck className="w-4 h-4 text-emerald-400" />
-                    <span className="text-emerald-400">Draft Copied!</span>
+                    <IconCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-400">Draft Copied!</span>
                   </>
                 ) : (
                   <span>Copy Formatted Draft</span>

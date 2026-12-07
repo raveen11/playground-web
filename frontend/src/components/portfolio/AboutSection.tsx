@@ -3,30 +3,30 @@ import { IconCode, IconZap, IconServer, IconSparkles } from "./Icons";
 export default function AboutSection() {
   const highlights = [
     {
-      icon: <IconCode className="w-5 h-5 text-sky-400" />,
+      icon: <IconCode className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
       accentBorder: "hover:border-sky-500/40",
-      iconBg: "bg-sky-500/10 border-sky-500/20",
+      iconBg: "bg-sky-500/10 border-sky-500/25",
       title: "Frontend Architecture",
       desc: "Architecting performant React and Next.js applications with clean state management, modular component systems, and strict TypeScript types.",
     },
     {
-      icon: <IconZap className="w-5 h-5 text-amber-400" />,
+      icon: <IconZap className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
       accentBorder: "hover:border-amber-500/40",
-      iconBg: "bg-amber-500/10 border-amber-500/20",
+      iconBg: "bg-amber-500/10 border-amber-500/25",
       title: "Realtime & Multiplayer",
       desc: "Building low-latency WebSocket protocols, state synchronization engines, presence awareness, and collaborative canvases.",
     },
     {
-      icon: <IconServer className="w-5 h-5 text-emerald-400" />,
+      icon: <IconServer className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
       accentBorder: "hover:border-emerald-500/40",
-      iconBg: "bg-emerald-500/10 border-emerald-500/20",
+      iconBg: "bg-emerald-500/10 border-emerald-500/25",
       title: "Full-Stack & Systems",
       desc: "Engineering Node.js backends, PostgreSQL data models with Prisma, RESTful APIs, and distributed database synchronization.",
     },
     {
-      icon: <IconSparkles className="w-5 h-5 text-purple-400" />,
+      icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
       accentBorder: "hover:border-purple-500/40",
-      iconBg: "bg-purple-500/10 border-purple-500/20",
+      iconBg: "bg-purple-500/10 border-purple-500/25",
       title: "AI Workflows & RAG",
       desc: "Integrating LLM embeddings, vector search, document ingestion, and context retrieval pipelines into practical developer tools.",
     },

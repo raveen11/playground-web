@@ -9,7 +9,7 @@ export default function TechStackSection() {
     {
       category: "Frontend & UI",
       description: "Building reactive, accessible, and high-performance interfaces",
-      accent: "text-sky-400",
+      accent: "text-sky-600 dark:text-sky-400",
       items: [
         { name: "React 19", level: "Core" },
         { name: "Next.js 15", level: "Core" },
@@ -22,7 +22,7 @@ export default function TechStackSection() {
     {
       category: "Backend & Realtime",
       description: "Constructing robust server routers, APIs, and event multiplexers",
-      accent: "text-emerald-400",
+      accent: "text-emerald-600 dark:text-emerald-400",
       items: [
         { name: "Node.js", level: "Core" },
         { name: "Express 5", level: "Core" },
@@ -35,7 +35,7 @@ export default function TechStackSection() {
     {
       category: "Database & Storage",
       description: "Data modeling, schema migrations, and client-side persistence",
-      accent: "text-indigo-400",
+      accent: "text-indigo-600 dark:text-indigo-400",
       items: [
         { name: "PostgreSQL", level: "Relational" },
         { name: "Prisma ORM", level: "Migrations" },
@@ -46,7 +46,7 @@ export default function TechStackSection() {
     {
       category: "AI & Vector Search",
       description: "Grounding LLMs with real developer documentation & context",
-      accent: "text-purple-400",
+      accent: "text-purple-600 dark:text-purple-400",
       items: [
         { name: "OpenAI API", level: "LLM" },
         { name: "pgvector Embeddings", level: "Search" },
@@ -57,7 +57,7 @@ export default function TechStackSection() {
     {
       category: "Tooling & DevOps",
       description: "Monorepo management, automated testing, and CI/CD workflows",
-      accent: "text-amber-400",
+      accent: "text-amber-600 dark:text-amber-400",
       items: [
         { name: "pnpm Workspaces", level: "Monorepo" },
         { name: "Jest & Testing Lib", level: "Unit Tests" },

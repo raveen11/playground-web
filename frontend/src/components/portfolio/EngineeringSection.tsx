@@ -19,42 +19,42 @@ export default function EngineeringSection() {
   const engineeringPrinciples = [
     {
       title: "Frontend Architecture",
-      icon: <IconLayers className="w-4 h-4 text-sky-400" />,
+      icon: <IconLayers className="w-4 h-4 text-sky-600 dark:text-sky-400" />,
       desc: "Modular component hierarchies, strict TypeScript contracts, reusable design systems, and responsive layout patterns.",
     },
     {
       title: "Backend & REST APIs",
-      icon: <IconServer className="w-4 h-4 text-emerald-400" />,
+      icon: <IconServer className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
       desc: "Node.js and Express services with type-safe route controllers, Zod payload validation, and clean layered service architecture.",
     },
     {
       title: "Realtime Systems & WebSockets",
-      icon: <IconZap className="w-4 h-4 text-amber-400" />,
+      icon: <IconZap className="w-4 h-4 text-amber-600 dark:text-amber-400" />,
       desc: "Bi-directional event multiplexing, optimistic client updates, heartbeat liveness timers, and room-scoped pub/sub routing.",
     },
     {
       title: "Database Design & ORM",
-      icon: <IconDatabase className="w-4 h-4 text-rose-400" />,
+      icon: <IconDatabase className="w-4 h-4 text-rose-600 dark:text-rose-400" />,
       desc: "Relational modeling in PostgreSQL, indexed foreign keys, Prisma migrations, and atomic ACID transaction boundaries.",
     },
     {
       title: "AI & RAG Ingestion",
-      icon: <IconSparkles className="w-4 h-4 text-purple-400" />,
+      icon: <IconSparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" />,
       desc: "Vector chunking strategies, embedding generation via OpenAI, cosine similarity retrieval, and Markdown context augmentation.",
     },
     {
       title: "Security & Multi-Tenancy",
-      icon: <IconShield className="w-4 h-4 text-cyan-400" />,
+      icon: <IconShield className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />,
       desc: "HTTP-only secure cookie sessions, company-scoped queries, token signing, and granular role authorization checks.",
     },
     {
       title: "Performance & Optimizations",
-      icon: <IconCpu className="w-4 h-4 text-indigo-400" />,
+      icon: <IconCpu className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />,
       desc: "Next.js dynamic imports, lazy Monaco loading, memoized canvas rendering, and minimized bundle sizes.",
     },
     {
       title: "Tooling & DX",
-      icon: <IconTerminal className="w-4 h-4 text-lime-400" />,
+      icon: <IconTerminal className="w-4 h-4 text-lime-600 dark:text-lime-400" />,
       desc: "pnpm monorepo workspaces, shared schemas, zero-drift contract testing, and strict TypeScript compiler settings.",
     },
   ];

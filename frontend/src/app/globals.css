@@ -1,40 +1,42 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #06080f;
-  --surface: #0b101d;
+:root,
+.dark {
+  --background: #070b14;
+  --surface: #0c1220;
   --foreground: #f8fafc;
   --muted: #94a3b8;
   --muted-dark: #64748b;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-subtle: rgba(148, 163, 184, 0.08);
-  --card: #0d1424;
-  --card-hover: #131c31;
+  --border: rgba(148, 163, 184, 0.2);
+  --border-subtle: rgba(148, 163, 184, 0.1);
+  --card: #11192c;
+  --card-hover: #17223b;
   --accent: #38bdf8;
   --accent-secondary: #818cf8;
   --accent-emerald: #34d399;
-  --accent-soft: rgba(56, 189, 248, 0.12);
-  --accent-border: rgba(56, 189, 248, 0.3);
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.35);
   --code-bg: #0a0f1c;
   --code-fg: #e2e8f0;
-  --code-border: rgba(148, 163, 184, 0.16);
+  --code-border: rgba(148, 163, 184, 0.18);
 }
 
 .light-theme {
   --background: #f8fafc;
-  --surface: #ffffff;
+  --surface: #f1f5f9;
   --foreground: #0f172a;
   --muted: #475569;
   --muted-dark: #64748b;
-  --border: #e2e8f0;
-  --border-subtle: #f1f5f9;
+  --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
   --card: #ffffff;
   --card-hover: #f1f5f9;
-  --accent: #0284c7;
-  --accent-secondary: #4f46e5;
-  --accent-emerald: #059669;
-  --accent-soft: rgba(2, 132, 199, 0.08);
-  --accent-border: rgba(2, 132, 199, 0.28);
+  --accent: #0369a1;
+  --accent-secondary: #4338ca;
+  --accent-emerald: #047857;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --accent-border: rgba(2, 132, 199, 0.35);
   --code-bg: #0f172a;
   --code-fg: #e2e8f0;
   --code-border: #1e293b;
