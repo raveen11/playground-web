@@ -7,8 +7,6 @@ import { useRoomJoin } from "@/websocket";
 import { PresenceUser } from "@kanban/shared";
 import { useEffect, useState } from "react";
 
-type Role = "viewer" | "editor" | "admin";
-
 type WrestlingCard = {
     id: string;
     name: string;
@@ -225,7 +223,7 @@ function GameWorkspace({ authUser }: { authUser: CompanyUser }) {
         alert(`${winnerName} wins the match! Matching "${table.winner!.letter}" card.`);
 
         setTable((previous) => ({ ...previous, winner: null }));
-    }, [table.winner]);
+    }, [table.winner, presence]);
 
     // ---------------------------------------------------------
     // Throw card

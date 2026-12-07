@@ -18,7 +18,6 @@ import { useCollaborativeMonaco } from "../../features/collaboration/hooks/useCo
 import { createUpdateOperation } from "../../features/collaboration/operations/operationFactory";
 import { CODE_LANGUAGE_OPTIONS } from "./codeLanguages";
 import { CodeTerminal } from "./CodeTerminal";
-import ProjectImporter from "./ProjectImporter";
 import Random from "@/app/random/page";
 
 export const CODE_NODE_TYPE = "codeEditor";
