@@ -74,7 +74,7 @@ export function AuthGuard({ allowedRoles, children }: AuthGuardProps) {
   if (status === "loading") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-gray-900 text-sm text-slate-600 dark:text-slate-300">
-        Verifying session...
+        Verifying session....
       </div>
     );
   }
