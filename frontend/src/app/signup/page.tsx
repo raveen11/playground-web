@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/apiClient";
 
 export default function SignupPage() {
-  const router = useRouter();
   const [formData, setFormData] = useState({
     companyName: "",
     companySlug: "",
@@ -28,8 +26,7 @@ export default function SignupPage() {
 
     try {
       await api.auth.signup(formData);
-      router.push("/playground");
-      router.refresh();
+      window.location.assign("/playground");
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message || "Failed to create account");

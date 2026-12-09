@@ -38,7 +38,20 @@ export function createApp(): Express {
 
   app.use(
     cors({
-      origin: allowedOrigins,
+      origin(origin, callback) {
+        if (!origin) {
+          callback(null, true);
+          return;
+        }
+        const isVercelPreview = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(
+          origin,
+        );
+        if (allowedOrigins.includes(origin) || isVercelPreview) {
+          callback(null, true);
+          return;
+        }
+        callback(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: true,
     }),
   );

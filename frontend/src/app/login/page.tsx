@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/apiClient";
 import { config } from "../../../config";
@@ -14,7 +14,6 @@ function getSafeRedirectPath(raw: string | null): string {
 }
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,8 +29,7 @@ function LoginForm() {
 
     try {
       await api.auth.login({ email, password });
-      router.push(redirectTo);
-      router.refresh();
+      window.location.assign(redirectTo);
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message || "Failed to login");

@@ -15,13 +15,13 @@ function toWebSocketUrl(origin: string): string {
   return stripTrailingSlash(url.toString());
 }
 
-/** Origin of the backend. HTTP and WebSocket traffic share this origin. */
+/** Origin of the backend. HTTP calls use the same-origin Next.js `/api` rewrite proxy. */
 export const SERVER_URL = stripTrailingSlash(
   config.API_URL?.trim() || DEFAULT_SERVER_URL,
 );
 
-/** Base for REST calls, e.g. `https://…onrender.com/api`. */
-export const API_BASE_URL = `${SERVER_URL}/api`;
+/** Base for REST calls — routed through the same-origin `/api` rewrite so auth cookies work for Edge Middleware in production. */
+export const API_BASE_URL = "/api";
 
 /**
  * WebSocket URL for the backend.
