@@ -30,7 +30,7 @@ export default function SystemHighlights() {
         "Automatic refresh token rotation and company-scoped Prisma queries",
       ],
       ctaLabel: "Manage Team Access",
-      ctaHref: "/company/users",
+      ctaHref: "/playground/team",
     },
     {
       id: "realtime",
@@ -47,7 +47,7 @@ export default function SystemHighlights() {
         "Shared Paper Doc scratchpad synchronized alongside live room chat",
       ],
       ctaLabel: "Launch Kanban Workspace",
-      ctaHref: "/playground",
+      ctaHref: "/playground/kanban",
     },
     {
       id: "rag",
@@ -64,7 +64,7 @@ export default function SystemHighlights() {
         "Authenticated URL scraping into clean Markdown for knowledge ingestion",
       ],
       ctaLabel: "Open RAG Workspace",
-      ctaHref: "/document",
+      ctaHref: "/playground/document",
     },
     {
       id: "canvas",
@@ -81,7 +81,7 @@ export default function SystemHighlights() {
         "Session-authenticated canvas identity and room-scoped collaboration",
       ],
       ctaLabel: "Open Code Canvas",
-      ctaHref: "/whiteboard",
+      ctaHref: "/playground/whiteboard",
     },
   ];
 

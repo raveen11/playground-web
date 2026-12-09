@@ -82,20 +82,26 @@ export default function Footer() {
             </div>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/playground" className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">
+                <Link href="/playground/kanban" className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">
                   <span>Kanban Playground</span>
                   <IconArrowUpRight className="w-3 h-3" />
                 </Link>
               </li>
               <li>
-                <Link href="/whiteboard" className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">
+                <Link href="/playground/whiteboard" className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">
                   <span>Code Canvas</span>
                   <IconArrowUpRight className="w-3 h-3" />
                 </Link>
               </li>
               <li>
-                <Link href="/document" className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">
+                <Link href="/playground/document" className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">
                   <span>RAG Document Search</span>
+                  <IconArrowUpRight className="w-3 h-3" />
+                </Link>
+              </li>
+              <li>
+                <Link href="/playground/paper" className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">
+                  <span>Paper Doc</span>
                   <IconArrowUpRight className="w-3 h-3" />
                 </Link>
               </li>

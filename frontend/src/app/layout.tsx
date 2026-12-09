@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Literata } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { WebSocketProvider } from "@/components/WebSocketProvider";
 
 const geistSans = Geist({
@@ -55,11 +56,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="light-theme" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("playground-web:theme");var r=document.documentElement;if(t==="dark"){r.classList.remove("light-theme");r.classList.add("dark");}else{r.classList.remove("dark");r.classList.add("light-theme");}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${literata.variable} antialiased bg-[var(--background)] text-[var(--foreground)] min-h-screen`}
       >
-        <WebSocketProvider>{children}</WebSocketProvider>
+        <ThemeProvider>
+          <WebSocketProvider>{children}</WebSocketProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

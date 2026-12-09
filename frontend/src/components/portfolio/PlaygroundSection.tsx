@@ -17,7 +17,7 @@ export default function PlaygroundSection() {
       category: "Realtime Collaboration",
       description:
         "Full collaborative workspace featuring real-time drag-and-drop boards, multi-user presence cursors, instant chat with typing indicators, and shared scratchpad documents.",
-      route: "/playground",
+      route: "/playground/kanban",
       badge: "WebSocket Hub",
       accentBorder: "hover:border-sky-500/50",
       icon: <IconLayers className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
@@ -29,7 +29,7 @@ export default function PlaygroundSection() {
       category: "Visual Developer Tool",
       description:
         "Infinite node canvas built on React Flow with embedded multi-language Monaco editors. Write code collaboratively, arrange architectural nodes, and import local codebases.",
-      route: "/whiteboard",
+      route: "/playground/whiteboard",
       badge: "React Flow + Monaco",
       accentBorder: "hover:border-emerald-500/50",
       icon: <IconCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
@@ -41,7 +41,7 @@ export default function PlaygroundSection() {
       category: "AI & Vector Search",
       description:
         "Interactive document knowledge base. Upload technical specifications and markdown guides, query with natural language, and retrieve AI answers grounded in your documentation.",
-      route: "/document",
+      route: "/playground/document",
       badge: "OpenAI + Vector RAG",
       accentBorder: "hover:border-purple-500/50",
       icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
@@ -53,7 +53,7 @@ export default function PlaygroundSection() {
       category: "AST & File System",
       description:
         "Import directory trees from your local machine via the File System Access API. Parses folder hierarchies and generates interactive visual node trees.",
-      route: "/random",
+      route: "/playground/importer",
       badge: "File System API",
       accentBorder: "hover:border-amber-500/50",
       icon: <IconFolder className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
@@ -65,7 +65,7 @@ export default function PlaygroundSection() {
       category: "Realtime State Machine",
       description:
         "Turn-based multiplayer card room testing synchronized room lobbies, live player presence, server-relayed actions, and deterministic pile resolution.",
-      route: "/game",
+      route: "/playground/game",
       badge: "WebSocket Room Engine",
       accentBorder: "hover:border-rose-500/50",
       icon: <IconActivity className="w-5 h-5 text-rose-600 dark:text-rose-400" />,

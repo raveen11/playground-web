@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useTheme } from "@/components/ThemeProvider";
 import {
   IconGithub,
   IconLinkedin,
@@ -17,28 +18,15 @@ import {
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLightMode, setIsLightMode] = useState(false);
+  const { isLight: isLightMode, toggleTheme } = useTheme();
 
   useEffect(() => {
-    setIsLightMode(document.documentElement.classList.contains("light-theme"));
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const toggleTheme = () => {
-    const next = !isLightMode;
-    setIsLightMode(next);
-    if (next) {
-      document.documentElement.classList.remove("dark");
-      document.documentElement.classList.add("light-theme");
-    } else {
-      document.documentElement.classList.remove("light-theme");
-      document.documentElement.classList.add("dark");
-    }
-  };
 
   const navLinks = [
     { label: "About", href: "/#about" },

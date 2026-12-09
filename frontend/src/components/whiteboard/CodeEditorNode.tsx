@@ -13,12 +13,12 @@ import { memo, useMemo, useRef, useState } from "react";
 import Editor from "@monaco-editor/react";
 import { NodeResizer, type NodeProps, type Node } from "@xyflow/react";
 import type { CodeLanguage } from "@kanban/shared";
+import { useTheme } from "@/components/ThemeProvider";
 import { useCollabSession } from "../../features/collaboration/canvas/CollabSessionContext";
 import { useCollaborativeMonaco } from "../../features/collaboration/hooks/useCollaborativeMonaco";
 import { createUpdateOperation } from "../../features/collaboration/operations/operationFactory";
 import { CODE_LANGUAGE_OPTIONS } from "./codeLanguages";
 import { CodeTerminal } from "./CodeTerminal";
-import Random from "@/app/random/page";
 
 export const CODE_NODE_TYPE = "codeEditor";
 
@@ -49,6 +49,7 @@ const EDITOR_OPTIONS = {
 } as const;
 
 function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNodeType>) {
+  const { isDark } = useTheme();
   const session = useCollabSession();
   const {
     handleEditorMount,
@@ -99,8 +100,11 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
 
   return (
     <div
-      className={`flex h-full w-full flex-col overflow-hidden rounded-xl border bg-white shadow-lg transition ${selected ? "border-blue-500 ring-2 ring-blue-200" : "border-slate-300"
-        }`}
+      className={`flex h-full w-full flex-col overflow-hidden rounded-xl border bg-[var(--card)] shadow-lg transition ${
+        selected
+          ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/25"
+          : "border-[var(--border)]"
+      }`}
     >
       <NodeResizer
         isVisible={selected}
@@ -130,12 +134,12 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
 
       {/* Header doubles as the drag handle */}
       <div
-        className={`${CODE_NODE_DRAG_HANDLE_CLASS} flex cursor-grab items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 active:cursor-grabbing`}
+        className={`${CODE_NODE_DRAG_HANDLE_CLASS} flex cursor-grab items-center gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 py-2 active:cursor-grabbing`}
       >
-        <span className="truncate text-xs font-semibold text-slate-700">{data.title}</span>
+        <span className="truncate text-xs font-semibold text-[var(--foreground)]">{data.title}</span>
 
         {isRemoteEditing && (
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
             remote edit
           </span>
@@ -145,7 +149,7 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
           <select
             value={data.language}
             onChange={(event) => handleLanguageChange(event.target.value as CodeLanguage)}
-            className="nodrag rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-600 focus:border-slate-500 focus:outline-none"
+            className="nodrag rounded border border-[var(--border)] bg-[var(--card)] px-1.5 py-0.5 text-[11px] text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
             aria-label="Editor language"
           >
             {CODE_LANGUAGE_OPTIONS.map((option) => (
@@ -160,7 +164,7 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
               type="button"
               onClick={handleRunClick}
               disabled={isRunning}
-              className="nodrag inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-100 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              className="nodrag inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[11px] font-medium text-[var(--foreground)] transition hover:bg-[var(--card-hover)] focus:border-[var(--accent)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isRunning ? (
                 <span
@@ -168,7 +172,7 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
                   aria-hidden
                 />
               ) : (
-                <span className="text-[8px] text-emerald-600" aria-hidden>
+                <span className="text-[8px] text-emerald-600 dark:text-emerald-400" aria-hidden>
                   ▶
                 </span>
               )}
@@ -179,7 +183,7 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
           <button
             type="button"
             onClick={() => session.deleteElement(id)}
-            className="nodrag grid h-5 w-5 place-items-center rounded text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+            className="nodrag grid h-5 w-5 place-items-center rounded text-[var(--muted)] transition hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
             aria-label="Delete code block"
             title="Delete code block"
           >
@@ -193,8 +197,7 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
         nowheel - scrolling code must not zoom the canvas
         nopan   - selecting text must not pan the canvas
       */}
-      <div className="nodrag nowheel nopan min-h-0 flex-1 border-[1px]" style={{ display: 'flex', gap: '2px' }}>
-        <Random />
+      <div className="nodrag nowheel nopan min-h-0 flex-1">
         <Editor
           path={editorPath}
           defaultValue={initialContentRef.current}
@@ -202,8 +205,8 @@ function CodeEditorNodeComponent({ id, data, selected }: NodeProps<CodeEditorNod
           onMount={handleEditorMount}
           onChange={handleEditorChange}
           options={EDITOR_OPTIONS}
-          loading={<div className="p-3 text-xs text-slate-400">Loading editor…</div>}
-          theme="vs"
+          loading={<div className="p-3 text-xs text-[var(--muted)]">Loading editor…</div>}
+          theme={isDark ? "vs-dark" : "vs"}
         />
       </div>
 

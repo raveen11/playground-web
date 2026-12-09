@@ -28,12 +28,14 @@ export default function ChatPanel({
   boardId,
   presence,
   initialMessages = [],
+  expanded = false,
 }: {
   ws: WebSocketClient;
   user: User;
   boardId: string;
   presence: PresenceUser[];
   initialMessages?: ChatMessage[];
+  expanded?: boolean;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
@@ -41,9 +43,7 @@ export default function ChatPanel({
   const typingTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (initialMessages.length > 0) {
-      setMessages(initialMessages);
-    }
+    setMessages(initialMessages);
   }, [initialMessages]);
 
   useEffect(() => {
@@ -120,7 +120,6 @@ export default function ChatPanel({
     setInput("");
     sendTyping(false);
 
-    // Save to PostgreSQL via API & broadcast over WebSocket
     try {
       api.chat.sendMessage({ content: text, boardId }).catch(() => {
         // Handled silently if server WS also persists
@@ -146,7 +145,6 @@ export default function ChatPanel({
       await api.chat.deleteMessage(msgId);
       setMessages((prev) => prev.filter((m) => m.id !== msgId));
     } catch {
-      // If error or unauthenticated, remove locally
       setMessages((prev) => prev.filter((m) => m.id !== msgId));
     }
   };
@@ -165,15 +163,21 @@ export default function ChatPanel({
   };
 
   return (
-    <div className="rounded-[32px] border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-slate-900">Team chat</h2>
-        <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600">
-          PostgreSQL Synced
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h2 className="text-base font-semibold text-[var(--foreground)]">
+          Team chat
+        </h2>
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+          Synced
         </span>
       </div>
 
-      <div className="max-h-[360px] space-y-3 overflow-y-auto pr-1">
+      <div
+        className={`${
+          expanded ? "min-h-[360px] max-h-[540px]" : "max-h-[340px]"
+        } space-y-3 overflow-y-auto pr-1`}
+      >
         {messages.length ? (
           messages.map((message) => {
             const isOutgoing = message.userId === user.userId;
@@ -185,10 +189,10 @@ export default function ChatPanel({
                 <div
                   className={`max-w-[85%] ${isOutgoing ? "items-end" : "items-start"} flex flex-col gap-1`}
                 >
-                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted-dark)]">
                     {!isOutgoing ? (
                       <span
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white"
                         style={{ backgroundColor: message.color }}
                       >
                         {message.name.charAt(0).toUpperCase()}
@@ -197,8 +201,9 @@ export default function ChatPanel({
                     <span>{isOutgoing ? "You" : message.name}</span>
                     {isOutgoing ? (
                       <button
+                        type="button"
                         onClick={() => handleDeleteMessage(message.id)}
-                        className="text-slate-300 opacity-0 group-hover:opacity-100 hover:text-rose-500 transition text-xs ml-1"
+                        className="text-[var(--muted-dark)] opacity-0 group-hover:opacity-100 hover:text-rose-500 transition text-xs ml-1"
                         title="Delete message"
                       >
                         ✕
@@ -206,15 +211,15 @@ export default function ChatPanel({
                     ) : null}
                   </div>
                   <div
-                    className={`rounded-2xl px-3 py-2 text-sm leading-6 shadow-sm ${
+                    className={`rounded-2xl px-3.5 py-2 text-xs sm:text-sm leading-relaxed shadow-xs ${
                       isOutgoing
-                        ? "bg-slate-900 text-white"
-                        : "border border-slate-200 bg-slate-50 text-slate-700"
+                        ? "bg-gradient-to-r from-sky-600 to-indigo-600 text-white"
+                        : "border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]"
                     }`}
                   >
                     {message.text}
                   </div>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="font-mono text-[10px] text-[var(--muted-dark)]">
                     {formatTime(message.sentAt)}
                   </span>
                 </div>
@@ -222,13 +227,13 @@ export default function ChatPanel({
             );
           })
         ) : (
-          <div className="rounded-2xl bg-slate-50 p-3 text-sm text-slate-500">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3.5 text-xs text-[var(--muted)]">
             No messages yet. Start the conversation.
           </div>
         )}
 
         {typingUsers.length ? (
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--muted)]">
             {typingUsers
               .map((id) => {
                 const person = presence.find((entry) => entry.userId === id);
@@ -252,11 +257,12 @@ export default function ChatPanel({
             }
           }}
           placeholder="Type a message..."
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-slate-400"
+          className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none focus:border-[var(--accent)]"
         />
         <button
+          type="button"
           onClick={sendMessage}
-          className="rounded-2xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+          className="rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:opacity-95"
         >
           Send
         </button>

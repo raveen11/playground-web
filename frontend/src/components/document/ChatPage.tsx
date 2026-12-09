@@ -43,20 +43,13 @@ type ChatPageProps = {
 const CHAT_ENDPOINT = `${API_BASE_URL}/chat`;
 
 const EYEBROW =
-  "font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-soft";
+  "font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-dark)]";
 
-/**
- * The server prompts the model with numbered `[Source N]` blocks, so answers
- * routinely refer back to them. These are turned into real citation chips.
- *
- * `(?<!\w)` keeps array indexing like `items[2]` from being read as a citation.
- */
-const RAW_CITATION = /(?<!\w)\[\s*(?:sources?|src|doc(?:ument)?)?\s*#?\s*(\d{1,2})\s*\]/gi;
+const RAW_CITATION =
+  /(?<!\w)\[\s*(?:sources?|src|doc(?:ument)?)?\s*#?\s*(\d{1,2})\s*\]/gi;
 
-/** Marker that survives markdown parsing without being mistaken for syntax. */
 const MARKER_SPLIT = /⟦(\d{1,2})⟧/;
 
-/** Rewrites `[Source 2]` to `⟦2⟧`, but only for sources that were returned. */
 function markCitations(text: string, sourceCount: number) {
   if (sourceCount === 0) return text;
 
@@ -66,7 +59,6 @@ function markCitations(text: string, sourceCount: number) {
   });
 }
 
-/** Puts markers back to plain text for code, where chips would be wrong. */
 function unmarkCitations(node: ReactNode): ReactNode {
   return Children.map(node, (child) =>
     typeof child === "string"
@@ -75,7 +67,6 @@ function unmarkCitations(node: ReactNode): ReactNode {
   );
 }
 
-/** pgvector `<=>` returns cosine distance, so closeness is 1 - distance. */
 function matchOf(distance: number) {
   if (!Number.isFinite(distance)) return 0;
   return Math.max(0, Math.min(1, 1 - distance));
@@ -95,10 +86,10 @@ function CitationChip({
       type="button"
       onClick={() => onSelect(n - 1)}
       aria-label={`Show source ${n}`}
-      className={`mx-0.5 inline-flex h-[17px] min-w-[17px] -translate-y-[1px] items-center justify-center rounded-[3px] border px-1 align-middle font-mono text-[10px] font-medium leading-none transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp ${
+      className={`mx-0.5 inline-flex h-[18px] min-w-[18px] -translate-y-[1px] items-center justify-center rounded border px-1 align-middle font-mono text-[10px] font-semibold leading-none transition-colors motion-reduce:transition-none ${
         active
-          ? "border-stamp bg-stamp text-white"
-          : "border-stamp/30 bg-stamp/8 text-stamp hover:border-stamp/60 hover:bg-stamp/15"
+          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+          : "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
       }`}
     >
       {n}
@@ -106,7 +97,6 @@ function CitationChip({
   );
 }
 
-/** Swaps `⟦n⟧` markers inside text nodes for citation chips. */
 function withCitations(
   node: ReactNode,
   activeIndex: number | null,
@@ -152,17 +142,17 @@ function buildMarkdownComponents(
       <li className="leading-relaxed">{cite(children)}</li>
     ),
     h1: ({ children }) => (
-      <h1 className="mb-2 mt-1 font-sans text-[13px] font-semibold uppercase tracking-wide last:mb-0">
+      <h1 className="mb-2 mt-1 text-sm font-semibold uppercase tracking-wide last:mb-0">
         {cite(children)}
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="mb-2 mt-1 font-sans text-[13px] font-semibold uppercase tracking-wide last:mb-0">
+      <h2 className="mb-2 mt-1 text-sm font-semibold uppercase tracking-wide last:mb-0">
         {cite(children)}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="mb-1 mt-1 font-sans text-[13px] font-semibold last:mb-0">
+      <h3 className="mb-1 mt-1 text-sm font-semibold last:mb-0">
         {cite(children)}
       </h3>
     ),
@@ -175,17 +165,17 @@ function buildMarkdownComponents(
         href={href}
         target="_blank"
         rel="noreferrer"
-        className="font-medium text-stamp underline decoration-stamp/40 underline-offset-2 hover:decoration-stamp"
+        className="font-medium text-[var(--accent)] underline underline-offset-2"
       >
         {children}
       </a>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="mb-3 border-l-2 border-rule pl-3 text-ink-soft last:mb-0">
+      <blockquote className="mb-3 border-l-2 border-[var(--border)] pl-3 text-[var(--muted)] last:mb-0">
         {cite(children)}
       </blockquote>
     ),
-    hr: () => <hr className="my-3 border-rule" />,
+    hr: () => <hr className="my-3 border-[var(--border)]" />,
     code: ({ className, children }) => {
       const isBlock = /language-/.test(className ?? "");
 
@@ -194,30 +184,32 @@ function buildMarkdownComponents(
       }
 
       return (
-        <code className="rounded-[3px] border border-rule bg-paper px-1 py-0.5 font-mono text-[0.85em]">
+        <code className="rounded border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 font-mono text-[0.85em]">
           {unmarkCitations(children)}
         </code>
       );
     },
     pre: ({ children }) => (
-      <pre className="mb-3 overflow-x-auto rounded-[3px] border border-rule bg-paper p-3 font-mono text-[11px] leading-relaxed text-ink last:mb-0">
+      <pre className="mb-3 overflow-x-auto rounded-xl border border-[var(--code-border)] bg-[var(--code-bg)] p-3 font-mono text-xs leading-relaxed text-[var(--code-fg)] last:mb-0">
         {children}
       </pre>
     ),
     table: ({ children }) => (
       <div className="mb-3 overflow-x-auto last:mb-0">
-        <table className="w-full border-collapse text-left text-[13px]">
+        <table className="w-full border-collapse text-left text-xs sm:text-sm">
           {children}
         </table>
       </div>
     ),
     th: ({ children }) => (
-      <th className="border border-rule bg-paper px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-wide">
+      <th className="border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide">
         {cite(children)}
       </th>
     ),
     td: ({ children }) => (
-      <td className="border border-rule px-2 py-1">{cite(children)}</td>
+      <td className="border border-[var(--border)] px-2.5 py-1.5">
+        {cite(children)}
+      </td>
     ),
   };
 }
@@ -232,7 +224,7 @@ function MatchBar({ match }: { match: number }) {
         <span
           key={i}
           className={`h-2.5 w-[3px] rounded-[1px] ${
-            i < filled ? "bg-stamp" : "bg-rule"
+            i < filled ? "bg-[var(--accent)]" : "bg-[var(--border)]"
           }`}
         />
       ))}
@@ -259,35 +251,40 @@ function SourceRow({
 
   return (
     <li
-      className={`rounded-[3px] border transition-colors motion-reduce:transition-none ${
-        highlighted ? "border-stamp/50 bg-stamp/5" : "border-transparent"
+      className={`rounded-xl border transition-colors motion-reduce:transition-none ${
+        highlighted
+          ? "border-[var(--accent-border)] bg-[var(--accent-soft)]"
+          : "border-transparent"
       }`}
     >
       <button
         type="button"
         onClick={() => onToggle(index)}
         aria-expanded={expanded}
-        className="flex w-full items-center gap-2.5 px-2 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
+        className="flex w-full items-center gap-2.5 px-2.5 py-2 text-left"
       >
-        <span className="flex h-[17px] min-w-[17px] items-center justify-center rounded-[3px] border border-stamp/30 bg-stamp/8 px-1 font-mono text-[10px] font-medium leading-none text-stamp">
+        <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1 font-mono text-[10px] font-semibold leading-none text-[var(--accent)]">
           {index + 1}
         </span>
 
-        <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-ink">
+        <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[var(--foreground)]">
           {documentName}
           {typeof source.chunkIndex === "number" && (
-            <span className="text-ink-soft"> · chunk {source.chunkIndex}</span>
+            <span className="text-[var(--muted)]">
+              {" "}
+              · chunk {source.chunkIndex}
+            </span>
           )}
         </span>
 
         <MatchBar match={match} />
 
-        <span className="w-9 shrink-0 text-right font-mono text-[10px] tabular-nums text-ink-soft">
+        <span className="w-9 shrink-0 text-right font-mono text-[10px] tabular-nums text-[var(--muted)]">
           {Math.round(match * 100)}%
         </span>
 
         <span
-          className={`shrink-0 font-mono text-[9px] text-ink-soft transition-transform motion-reduce:transition-none ${
+          className={`shrink-0 font-mono text-[9px] text-[var(--muted)] transition-transform motion-reduce:transition-none ${
             expanded ? "rotate-90" : ""
           }`}
           aria-hidden="true"
@@ -297,12 +294,12 @@ function SourceRow({
       </button>
 
       {expanded && (
-        <div className="px-2 pb-2">
+        <div className="px-2.5 pb-2.5">
           <p className={`${EYEBROW} mb-1.5`}>
             Retrieved passage · distance {source.distance.toFixed(3)}
           </p>
 
-          <div className="max-h-40 overflow-y-auto rounded-[3px] border border-rule bg-paper p-2.5 font-serif text-[12.5px] leading-relaxed text-ink-soft">
+          <div className="max-h-40 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 font-serif text-xs leading-relaxed text-[var(--muted)]">
             <p className="whitespace-pre-wrap">{source.content}</p>
           </div>
         </div>
@@ -358,9 +355,11 @@ function AnswerSlip({
   }
 
   return (
-    <article className="animate-slip-in motion-reduce:animate-none">
-      <header className="mb-1.5 flex items-baseline justify-between gap-3">
-        <span className={EYEBROW}>{message.failed ? "Unfilled" : "Answer"}</span>
+    <article className="space-y-1.5">
+      <header className="flex items-baseline justify-between gap-3">
+        <span className={EYEBROW}>
+          {message.failed ? "Unfulfilled" : "Answer"}
+        </span>
 
         {sources.length > 0 && (
           <span className={EYEBROW}>
@@ -370,16 +369,18 @@ function AnswerSlip({
       </header>
 
       <div
-        className={`rounded-[3px] border bg-slip px-4 py-3.5 ${
-          message.failed ? "border-ink/25 bg-paper" : "border-rule"
+        className={`rounded-xl border px-4 py-3.5 ${
+          message.failed
+            ? "border-rose-500/30 bg-rose-500/10"
+            : "border-[var(--border)] bg-[var(--surface)]"
         }`}
       >
         {message.failed ? (
-          <p className="font-sans text-[13px] leading-relaxed text-ink">
+          <p className="text-xs sm:text-sm leading-relaxed text-rose-700 dark:text-rose-200">
             {message.content}
           </p>
         ) : (
-          <div className="font-serif text-[14.5px] leading-[1.65] text-ink">
+          <div className="font-serif text-sm leading-relaxed text-[var(--foreground)]">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={markdownComponents}
@@ -390,10 +391,10 @@ function AnswerSlip({
         )}
 
         {sources.length > 0 && (
-          <div className="mt-3.5 border-t border-rule pt-2.5">
+          <div className="mt-3.5 border-t border-[var(--border)] pt-2.5">
             <p className={`${EYEBROW} mb-1 px-2`}>Cited from</p>
 
-            <ul className="-mx-0.5">
+            <ul>
               {sources.map((source, index) => (
                 <SourceRow
                   key={`${source.id}-${index}`}
@@ -415,10 +416,9 @@ function AnswerSlip({
 
 function RequestBlock({ content }: { content: string }) {
   return (
-    <article className="animate-slip-in motion-reduce:animate-none">
-      <p className={`${EYEBROW} mb-1.5`}>Asked</p>
-
-      <p className="border-l-2 border-ink pl-3 font-sans text-[14.5px] font-medium leading-relaxed text-ink">
+    <article className="space-y-1.5">
+      <p className={EYEBROW}>Asked</p>
+      <p className="border-l-2 border-[var(--accent)] pl-3 text-sm font-medium leading-relaxed text-[var(--foreground)]">
         <span className="whitespace-pre-wrap">{content}</span>
       </p>
     </article>
@@ -427,15 +427,13 @@ function RequestBlock({ content }: { content: string }) {
 
 function ConsultingSlip() {
   return (
-    <article className="animate-slip-in motion-reduce:animate-none">
-      <p className={`${EYEBROW} mb-1.5`}>Consulting</p>
-
-      <div className="rounded-[3px] border border-rule bg-slip px-4 py-3.5">
-        <div className="h-[3px] w-full overflow-hidden rounded-full bg-rule">
-          <div className="h-full w-1/3 animate-[slip-scan_1.1s_ease-in-out_infinite] rounded-full bg-stamp motion-reduce:w-full motion-reduce:animate-none" />
+    <article className="space-y-1.5">
+      <p className={EYEBROW}>Consulting</p>
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--border)]">
+          <div className="h-full w-1/3 animate-pulse rounded-full bg-[var(--accent)]" />
         </div>
-
-        <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+        <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
           Searching the indexed passages
         </p>
       </div>
@@ -446,15 +444,12 @@ function ConsultingSlip() {
 function EmptyDesk() {
   return (
     <div className="m-auto max-w-sm px-6 text-center">
-      <p className={`${EYEBROW} mb-3`}>No requests yet</p>
-
-      <h3 className="font-serif text-xl leading-snug text-ink">
+      <p className={`${EYEBROW} mb-3`}>Reference Desk</p>
+      <h3 className="font-serif text-xl leading-snug text-[var(--foreground)]">
         Ask about your documents
       </h3>
-
-      <p className="mt-2 font-sans text-[13px] leading-relaxed text-ink-soft">
-        Every answer cites the passages it came from, so you can check it
-        against the source.
+      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+        Every answer cites the retrieved pgvector passages it came from, so you can verify against the source.
       </p>
     </div>
   );
@@ -468,7 +463,6 @@ export default function ChatPage({ documents }: ChatPageProps) {
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Keep the newest slip in view as the conversation grows.
   useEffect(() => {
     const log = logRef.current;
     if (!log) return;
@@ -519,7 +513,7 @@ export default function ChatPage({ documents }: ChatPageProps) {
 
       const reason =
         error instanceof TypeError
-          ? "Couldn't reach the desk. Check that the server on port 3001 is running, then ask again."
+          ? "Couldn't reach the AI desk. Check that the backend server is running, then ask again."
           : error instanceof Error
             ? error.message
             : "Something went wrong while answering.";
@@ -557,7 +551,6 @@ export default function ChatPage({ documents }: ChatPageProps) {
     }
   }
 
-  // Re-send the most recent question after a failure.
   const lastQuestion = [...messages]
     .reverse()
     .find((m) => m.role === "user")?.content;
@@ -568,22 +561,18 @@ export default function ChatPage({ documents }: ChatPageProps) {
   const documentCount = documents?.length ?? 0;
 
   return (
-    <section className="mx-auto my-8 flex h-[min(72vh,640px)] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-rule bg-paper text-ink shadow-[0_14px_32px_-24px_rgba(26,29,35,0.4)]">
-      <header className="flex items-center justify-between gap-4 border-b border-rule px-4 py-3 sm:px-5">
+    <section className="flex h-[min(70vh,640px)] w-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-sm">
+      <header className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] px-5 py-4">
         <div>
           <p className={EYEBROW}>Reference desk</p>
-
-          <h2 className="font-serif text-[15px] leading-tight text-ink">
+          <h2 className="mt-0.5 text-base font-bold leading-tight text-[var(--foreground)]">
             Ask your documents
           </h2>
         </div>
 
-        {documentCount > 0 && (
-          <p className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
-            {documentCount} {documentCount === 1 ? "document" : "documents"}{" "}
-            indexed
-          </p>
-        )}
+        <span className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+          {documentCount} {documentCount === 1 ? "document" : "documents"} indexed
+        </span>
       </header>
 
       <div
@@ -591,7 +580,7 @@ export default function ChatPage({ documents }: ChatPageProps) {
         role="log"
         aria-live="polite"
         aria-label="Questions and answers"
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-5 sm:px-6"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-5"
       >
         {messages.length === 0 && !loading ? (
           <EmptyDesk />
@@ -615,7 +604,7 @@ export default function ChatPage({ documents }: ChatPageProps) {
               <button
                 type="button"
                 onClick={() => ask(lastQuestion)}
-                className="rounded-[3px] border border-ink px-3 py-1.5 font-sans text-[12px] font-medium text-ink transition-colors hover:bg-ink hover:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--card-hover)]"
               >
                 Ask again
               </button>
@@ -626,7 +615,7 @@ export default function ChatPage({ documents }: ChatPageProps) {
 
       <form
         onSubmit={handleSubmit}
-        className="flex items-end gap-2 border-t border-rule bg-slip px-3 py-3 sm:px-4"
+        className="flex items-end gap-2 border-t border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-3"
       >
         <label htmlFor="desk-question" className="sr-only">
           Ask about your documents
@@ -645,17 +634,17 @@ export default function ChatPage({ documents }: ChatPageProps) {
           onKeyDown={handleKeyDown}
           disabled={loading}
           placeholder="Ask about your documents…"
-          className="max-h-[120px] min-h-[38px] flex-1 resize-none rounded-[3px] border border-rule bg-paper px-3 py-2 font-sans text-[14px] leading-relaxed text-ink outline-none transition-colors placeholder:text-ink-soft/70 focus:border-stamp focus:bg-slip motion-reduce:transition-none disabled:opacity-60"
+          className="max-h-[120px] min-h-[38px] flex-1 resize-none rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-sm leading-relaxed text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none transition-colors focus:border-[var(--accent)] disabled:opacity-60"
         />
 
         <button
           type="submit"
           disabled={loading || !question.trim()}
-          className="flex h-[38px] shrink-0 items-center gap-2 rounded-[3px] bg-ink px-4 font-sans text-[13px] font-medium text-white transition-colors hover:bg-stamp motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-[38px] shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 px-4 text-xs font-semibold text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading ? "Asking…" : "Ask"}
           {!loading && (
-            <span className="font-mono text-[11px] opacity-60" aria-hidden="true">
+            <span className="font-mono text-[11px] opacity-75" aria-hidden="true">
               ⏎
             </span>
           )}
