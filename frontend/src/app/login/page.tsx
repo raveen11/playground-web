@@ -48,12 +48,12 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden p-8 border border-gray-100 dark:border-gray-700 transition-all">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--background)] px-4">
+      <div className="max-w-md w-full bg-[var(--card)] rounded-2xl shadow-xl overflow-hidden p-8 border border-[var(--border)] transition-all">
         <div className="mb-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
           >
             <span>←</span>
             <span>Back to Portfolio</span>
@@ -61,11 +61,11 @@ function LoginForm() {
         </div>
 
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
+          <h2 className="text-3xl font-extrabold text-[var(--foreground)]">
             Welcome back
           </h2>
-          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Please sign in to access your workspace
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Please sign in to access Playground Web
           </p>
         </div>
 
@@ -73,7 +73,7 @@ function LoginForm() {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="block text-sm font-medium text-[var(--foreground)]"
             >
               Email address
             </label>
@@ -86,7 +86,7 @@ function LoginForm() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="appearance-none block w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors sm:text-sm"
+                className="appearance-none block w-full px-3 py-3 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-xl shadow-sm placeholder-[var(--muted-dark)] focus:outline-none focus:border-[var(--accent)] transition-colors sm:text-sm"
               />
             </div>
           </div>
@@ -94,7 +94,7 @@ function LoginForm() {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="block text-sm font-medium text-[var(--foreground)]"
             >
               Password
             </label>
@@ -107,13 +107,13 @@ function LoginForm() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="appearance-none block w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors sm:text-sm"
+                className="appearance-none block w-full px-3 py-3 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-xl shadow-sm placeholder-[var(--muted-dark)] focus:outline-none focus:border-[var(--accent)] transition-colors sm:text-sm"
               />
             </div>
           </div>
 
           {error && (
-            <div className="text-red-500 text-sm font-medium bg-red-50 dark:bg-red-900/30 p-3 rounded-lg border border-red-200 dark:border-red-800">
+            <div className="text-rose-700 dark:text-rose-300 text-sm font-medium bg-rose-500/10 p-3 rounded-xl border border-rose-500/30">
               {error}
             </div>
           )}
@@ -122,7 +122,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform active:scale-[0.98]"
+              className="w-full flex justify-center py-3 px-4 rounded-xl shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {isLoading ? "Signing in..." : "Sign in"}
             </button>
@@ -133,18 +133,18 @@ function LoginForm() {
           <button
             type="button"
             onClick={handleLoginWithGoogle}
-            className="w-full flex justify-center py-2.5 px-4 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
+            className="w-full flex justify-center py-2.5 px-4 border border-[var(--border)] rounded-xl shadow-sm text-sm font-medium text-[var(--foreground)] bg-[var(--surface)] hover:bg-[var(--card-hover)] transition-colors"
           >
             Login With Google
           </button>
         </div>
 
         <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-[var(--muted)]">
             Don&apos;t have an account?{" "}
             <Link
               href="/signup"
-              className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+              className="font-medium text-[var(--accent)] hover:underline transition-colors"
             >
               Sign up here
             </Link>
@@ -159,7 +159,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 text-sm text-gray-500">
+        <div className="min-h-screen flex items-center justify-center bg-[var(--background)] text-sm text-[var(--muted)]">
           Loading login...
         </div>
       }

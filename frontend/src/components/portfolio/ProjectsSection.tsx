@@ -33,7 +33,7 @@ export default function ProjectsSection() {
       description:
         "Infinite node-based canvas powered by React Flow and embedded Monaco code editors. Enables multi-user simultaneous code writing, language syntax switching, and folder structure import.",
       tags: ["React Flow", "Monaco Editor", "WebSockets", "AST Tree"],
-      link: "/whiteboard",
+      link: "/playground/whiteboard",
       github: "https://github.com/raveen11/playground-web",
       icon: <IconCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
       highlight: "Infinite Canvas + Monaco",
@@ -44,7 +44,7 @@ export default function ProjectsSection() {
       description:
         "Retrieval-Augmented Generation engine for developer documentation. Ingests Markdown files, computes vector embeddings, and enables conversational AI question answering with context grounding.",
       tags: ["OpenAI API", "Vector Embeddings", "PostgreSQL", "Markdown GFM"],
-      link: "/document",
+      link: "/playground/document",
       github: "https://github.com/raveen11/playground-web",
       icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
       highlight: "Vector Search & Retrieval",
@@ -55,7 +55,7 @@ export default function ProjectsSection() {
       description:
         "Custom WebSocket backend gateway that multiplexes multiple feature streams (Kanban sync, presence, live chat, shared paper doc) over a single persistent TCP connection per client.",
       tags: ["Node.js", "WebSockets", "Zod Validation", "Event Emitters"],
-      link: "/playground",
+      link: "/playground/kanban",
       github: "https://github.com/raveen11/playground-web",
       icon: <IconNetwork className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
       highlight: "Single-Pipe Multi-Room",
@@ -66,7 +66,7 @@ export default function ProjectsSection() {
       description:
         "Enterprise access management with company scoping, HTTP-only secure cookie sessions, user invite verification tokens, and role-based permissions (Super Admin, Company Admin, Editor, Viewer).",
       tags: ["Express", "Prisma ORM", "PostgreSQL", "JWT & Cookies"],
-      link: "/company/users",
+      link: "/playground/team",
       github: "https://github.com/raveen11/playground-web",
       icon: <IconShield className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
       highlight: "Role-Based Access Control",
@@ -77,7 +77,7 @@ export default function ProjectsSection() {
       description:
         "Client-side file system directory parsing engine using the File System Access API to convert raw local folder trees into interactive visual node networks.",
       tags: ["TypeScript", "File System API", "Recursive AST", "Tree View"],
-      link: "/random",
+      link: "/playground/importer",
       github: "https://github.com/raveen11/playground-web",
       icon: <IconFolder className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
       highlight: "Directory to Node Graph",
@@ -88,7 +88,7 @@ export default function ProjectsSection() {
       description:
         "Real-time multiplayer card match room with lobby creation, live player presence, turn enforcement, and synchronized pile/deck state over WebSockets.",
       tags: ["WebSockets", "Presence", "State Machine", "TypeScript"],
-      link: "/game",
+      link: "/playground/game",
       github: "https://github.com/raveen11/playground-web",
       icon: <IconCode className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
       highlight: "Realtime Room Game",

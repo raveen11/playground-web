@@ -8,7 +8,6 @@ import type { PresenceUser } from "@kanban/shared";
 import Board from "@/components/board/Board";
 import ChatPanel from "@/components/chat/ChatPanel";
 import PaperDoc from "@/components/paper/PaperDoc";
-import SocialMediaPanel from "@/components/social/SocialMediaPanel";
 import type { ChatMessage, WebSocketClient } from "@/websocket";
 import { useRoomJoin } from "@/websocket/useRoomJoin";
 import { api, type CompanyUser, type BoardData } from "@/lib/apiClient";
@@ -38,10 +37,12 @@ export default function Dashboard({
   wsClient,
   wsConnected,
   initialUser,
+  mode = "kanban",
 }: {
   wsClient: WebSocketClient | null;
   wsConnected: boolean;
   initialUser?: CompanyUser;
+  mode?: "kanban" | "paper" | "chat";
 }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(
@@ -52,9 +53,6 @@ export default function Dashboard({
   const [companyUsers, setCompanyUsers] = useState<CompanyUser[]>([]);
   const [boards, setBoards] = useState<BoardData[]>([]);
   const [activeBoardId, setActiveBoardId] = useState<string>("");
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(
-    Boolean(initialUser),
-  );
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(!initialUser);
 
@@ -62,30 +60,29 @@ export default function Dashboard({
   useEffect(() => {
     if (initialUser) {
       setUser(mapAppUser(initialUser));
-      setIsAuthenticated(true);
       setLoading(false);
       return;
     }
+
+    const redirectPath = encodeURIComponent(`/playground/${mode}`);
 
     async function initUser() {
       try {
         const meRes = await api.auth.me();
         if (meRes?.user) {
           setUser(mapAppUser(meRes.user));
-          setIsAuthenticated(true);
         } else {
-          router.replace("/login?redirect=%2Fplayground");
+          router.replace(`/login?redirect=${redirectPath}`);
         }
       } catch {
-        setIsAuthenticated(false);
-        router.replace("/login?redirect=%2Fplayground");
+        router.replace(`/login?redirect=${redirectPath}`);
       } finally {
         setLoading(false);
       }
     }
 
     initUser();
-  }, [initialUser, router]);
+  }, [initialUser, mode, router]);
 
   // 2. Load boards and company users from PostgreSQL once authenticated
   useEffect(() => {
@@ -102,20 +99,22 @@ export default function Dashboard({
         console.error("Failed to load boards from PostgreSQL:", err);
       }
 
-      try {
-        const users = await api.company.listUsers();
-        setCompanyUsers(users);
-      } catch {
-        // Silently fail if user lacks permission
+      if (mode === "kanban") {
+        try {
+          const users = await api.company.listUsers();
+          setCompanyUsers(users);
+        } catch {
+          // Silently fail if user lacks permission
+        }
       }
     }
 
     loadData();
-  }, [user]);
+  }, [user, mode]);
 
-  // 3. Load chat messages from PostgreSQL when active board is chosen
+  // 3. Load chat messages from PostgreSQL when active board is chosen in chat/paper mode
   useEffect(() => {
-    if (!user || !activeBoardId) return;
+    if (!user || !activeBoardId || mode === "kanban") return;
     api.chat
       .listMessages(activeBoardId)
       .then((msgs) => {
@@ -131,7 +130,7 @@ export default function Dashboard({
         );
       })
       .catch(() => setChatMessages([]));
-  }, [user, activeBoardId]);
+  }, [user, activeBoardId, mode]);
 
   // One room join for the active board
   useRoomJoin(wsClient, wsConnected, user, activeBoardId);
@@ -150,141 +149,169 @@ export default function Dashboard({
     return () => unsubs.forEach((u) => u());
   }, [wsClient]);
 
-  const handleLogout = async () => {
-    try {
-      await api.auth.logout();
-    } catch {
-      // Ignored
-    }
-    setUser(null);
-    setIsAuthenticated(false);
-    router.replace("/login");
-    router.refresh();
-  };
-
   if (loading || !user) {
     return (
-      <main className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-600 text-sm">
-        Initializing workspace...
-      </main>
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-12 text-center text-sm text-[var(--muted)]">
+        Initializing collaborative workspace...
+      </div>
     );
   }
 
+  const isKanbanMode = mode === "kanban";
+  const isChatMode = mode === "chat";
+  const isPaperMode = mode === "paper";
+
+  const bannerMeta = isChatMode
+    ? {
+        eyebrow: "Team Chat",
+        title: "Realtime Team Chat",
+        description:
+          "Communicate with your team in real time with persistent room history, typing indicators, and live presence.",
+      }
+    : isPaperMode
+      ? {
+          eyebrow: "Shared Paper Document",
+          title: "Collaborative Paper Workspace",
+          description:
+            "Edit shared Markdown notes in real time alongside active room participants and team chat.",
+        }
+      : {
+          eyebrow: "Collaborative Kanban",
+          title: "Multiplayer Kanban Board",
+          description:
+            "Organize columns and tickets in real time with PostgreSQL persistence and WebSocket synchronization.",
+        };
+
   return (
-    <main className="min-h-screen bg-slate-100 px-4 sm:px-6 py-8 text-slate-900">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6">
-        {/* Top Navigation / Dashboard Banner */}
-        <section className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
-                  PlaygroundWeb Architecture
-                </p>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 uppercase tracking-wider">
-                  PostgreSQL Source of Truth
-                </span>
-              </div>
-              <h1 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                Collaborative Dashboard
-              </h1>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Persistent PostgreSQL database via Prisma ORM • Realtime WebSockets for live sync
-              </p>
+    <div className="space-y-6">
+      {/* Collaborative Workspace Banner */}
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                {bannerMeta.eyebrow}
+              </span>
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                PostgreSQL + WebSockets
+              </span>
             </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/"
-                className="rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors flex items-center gap-1.5"
-              >
-                <span>←</span>
-                <span>Portfolio</span>
-              </Link>
-              {boards.length > 1 ? (
-                <select
-                  value={activeBoardId}
-                  onChange={(e) => setActiveBoardId(e.target.value)}
-                  className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 outline-none"
-                >
-                  {boards.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.name}
-                    </option>
-                  ))}
-                </select>
-              ) : null}
-
-              <div className="rounded-2xl bg-slate-50 px-4 py-2 text-xs text-slate-700 flex items-center gap-2 border border-slate-100">
-                <span className="h-6 w-6 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-[10px]">
-                  {user.name.charAt(0).toUpperCase()}
-                </span>
-                <div>
-                  <div className="font-semibold text-slate-900">{user.name}</div>
-                  <div className="text-[10px] text-slate-500 capitalize">{user.role}</div>
-                </div>
-              </div>
-
-              <div
-                className="rounded-2xl px-3.5 py-2 text-xs font-bold text-white shadow-xs"
-                style={{
-                  backgroundColor: wsConnected ? "#16a34a" : "#ea580c",
-                }}
-              >
-                {wsConnected ? "● Live WS" : "○ Offline"}
-              </div>
-
-              {isAuthenticated ? (
-                <button
-                  onClick={handleLogout}
-                  className="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-                >
-                  Sign out
-                </button>
-              ) : (
-                <Link
-                  href="/login"
-                  className="rounded-2xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
-                >
-                  Log In
-                </Link>
-              )}
-            </div>
+            <h2 className="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+              {bannerMeta.title}
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm text-[var(--muted)]">
+              {bannerMeta.description}
+            </p>
           </div>
 
-          {error ? (
-            <div className="mt-4 rounded-2xl bg-rose-50 p-3 text-xs text-rose-700">
-              {error}
-            </div>
-          ) : null}
-        </section>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {boards.length > 0 ? (
+              <select
+                value={activeBoardId}
+                onChange={(e) => setActiveBoardId(e.target.value)}
+                aria-label="Select active board"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] outline-none focus:border-[var(--accent)]"
+              >
+                {boards.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    Board: {b.name}
+                  </option>
+                ))}
+              </select>
+            ) : null}
 
-        {wsClient && activeBoardId ? (
+            {!isKanbanMode ? (
+              <Link
+                href="/playground/kanban"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--accent-border)] hover:bg-[var(--card-hover)] transition-colors"
+              >
+                Open Kanban Board
+              </Link>
+            ) : null}
+
+            {!isChatMode ? (
+              <Link
+                href="/playground/chat"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--accent-border)] hover:bg-[var(--card-hover)] transition-colors"
+              >
+                Open Team Chat
+              </Link>
+            ) : null}
+
+            {!isPaperMode ? (
+              <Link
+                href="/playground/paper"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--accent-border)] hover:bg-[var(--card-hover)] transition-colors"
+              >
+                Open Paper Doc
+              </Link>
+            ) : null}
+
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold ${
+                wsConnected
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  wsConnected ? "bg-emerald-500" : "bg-amber-500"
+                }`}
+              />
+              <span>{wsConnected ? "Live WS" : "Offline"}</span>
+            </div>
+          </div>
+        </div>
+
+        {error ? (
+          <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300">
+            {error}
+          </div>
+        ) : null}
+      </section>
+
+      {/* Workspace Content */}
+      {wsClient && activeBoardId ? (
+        isKanbanMode ? (
+          <section className="min-w-0">
+            <Board
+              ws={wsClient}
+              user={user}
+              boardId={activeBoardId}
+              companyUsers={companyUsers}
+            />
+          </section>
+        ) : (
           <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-            {/* Main Content: Kanban Board & Shared Collaborative Doc */}
-            <div className="space-y-6">
-              <Board
-                ws={wsClient}
-                user={user}
-                boardId={activeBoardId}
-                companyUsers={companyUsers}
-              />
-              <PaperDoc
-                ws={wsClient}
-                userId={user.userId}
-                boardId={activeBoardId}
-              />
+            <div className="space-y-6 min-w-0">
+              {isChatMode ? (
+                <ChatPanel
+                  ws={wsClient}
+                  user={user}
+                  boardId={activeBoardId}
+                  presence={presence}
+                  initialMessages={chatMessages}
+                  expanded
+                />
+              ) : (
+                <PaperDoc
+                  ws={wsClient}
+                  userId={user.userId}
+                  boardId={activeBoardId}
+                  expanded
+                />
+              )}
             </div>
 
-            {/* Sidebar: Live Participants, Team Chat, Social Media */}
+            {/* Right Collaborative Sidebar */}
             <aside className="space-y-6">
-              {/* Live Participants */}
-              <div className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-semibold text-[var(--foreground)]">
                     Live Participants
                   </h2>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
+                  <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--muted)]">
                     {presence.length}
                   </span>
                 </div>
@@ -293,7 +320,7 @@ export default function Dashboard({
                     presence.map((person) => (
                       <div
                         key={person.userId}
-                        className="flex items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2"
+                        className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2"
                       >
                         <span
                           className="inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white shadow-xs"
@@ -301,39 +328,43 @@ export default function Dashboard({
                         >
                           {person.name.charAt(0).toUpperCase()}
                         </span>
-                        <div>
-                          <div className="text-xs font-bold text-slate-900">
+                        <div className="min-w-0">
+                          <div className="truncate text-xs font-semibold text-[var(--foreground)]">
                             {person.name}
                           </div>
-                          <div className="text-[10px] text-slate-500 capitalize">
+                          <div className="text-[10px] text-[var(--muted)] capitalize">
                             {person.role}
                           </div>
                         </div>
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-2xl bg-slate-50 p-3 text-xs text-slate-400">
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-xs text-[var(--muted)]">
                       No other participants currently connected.
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* Chat Panel */}
-              <ChatPanel
-                ws={wsClient}
-                user={user}
-                boardId={activeBoardId}
-                presence={presence}
-                initialMessages={chatMessages}
-              />
-
-              {/* Social Media Integration */}
-              <SocialMediaPanel />
+              {isPaperMode ? (
+                <ChatPanel
+                  ws={wsClient}
+                  user={user}
+                  boardId={activeBoardId}
+                  presence={presence}
+                  initialMessages={chatMessages}
+                />
+              ) : null}
             </aside>
           </section>
-        ) : null}
-      </div>
-    </main>
+        )
+      ) : (
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-sm text-[var(--muted)]">
+          {boards.length === 0
+            ? "Loading workspace boards..."
+            : "Connecting to WebSocket room..."}
+        </div>
+      )}
+    </div>
   );
 }

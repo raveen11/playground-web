@@ -127,16 +127,24 @@ export default function Board({
           prev.map((card) =>
             card.id === msg.cardId
               ? {
-                ...card,
-                title: msg.title ?? card.title,
-                description: msg.description !== undefined ? msg.description : card.description,
-                priority: (payload.priority as string | undefined) ?? card.priority,
-                status: (payload.status as string | undefined) ?? card.status,
-                assigneeId: (payload.assigneeId as string | undefined) ?? card.assigneeId,
-                assignee: (payload.assignee as CardWithDetails["assignee"]) ?? card.assignee,
-                updatedAt: msg.updatedAt || new Date().toISOString(),
-                updatedBy: msg.updatedBy || card.updatedBy,
-              }
+                  ...card,
+                  title: msg.title ?? card.title,
+                  description:
+                    msg.description !== undefined
+                      ? msg.description
+                      : card.description,
+                  priority:
+                    (payload.priority as string | undefined) ?? card.priority,
+                  status: (payload.status as string | undefined) ?? card.status,
+                  assigneeId:
+                    (payload.assigneeId as string | undefined) ??
+                    card.assigneeId,
+                  assignee:
+                    (payload.assignee as CardWithDetails["assignee"]) ??
+                    card.assignee,
+                  updatedAt: msg.updatedAt || new Date().toISOString(),
+                  updatedBy: msg.updatedBy || card.updatedBy,
+                }
               : card,
           ),
         );
@@ -149,12 +157,12 @@ export default function Board({
           prev.map((card) =>
             card.id === msg.cardId
               ? {
-                ...card,
-                columnId: msg.toColumnId,
-                order: msg.order,
-                updatedAt: msg.updatedAt,
-                updatedBy: msg.updatedBy,
-              }
+                  ...card,
+                  columnId: msg.toColumnId,
+                  order: msg.order,
+                  updatedAt: msg.updatedAt,
+                  updatedBy: msg.updatedBy,
+                }
               : card,
           ),
         );
@@ -165,12 +173,12 @@ export default function Board({
           prev.map((card) =>
             card.id === msg.cardId
               ? {
-                ...card,
-                columnId: msg.toColumnId,
-                order: msg.order,
-                updatedAt: msg.updatedAt,
-                updatedBy: msg.updatedBy,
-              }
+                  ...card,
+                  columnId: msg.toColumnId,
+                  order: msg.order,
+                  updatedAt: msg.updatedAt,
+                  updatedBy: msg.updatedBy,
+                }
               : card,
           ),
         );
@@ -259,13 +267,13 @@ export default function Board({
       prev.map((c) =>
         c.id === cardId
           ? {
-            ...c,
-            columnId: toColumnId,
-            order: String(newPosition),
-            position: newPosition,
-            updatedAt,
-            updatedBy: user.name,
-          }
+              ...c,
+              columnId: toColumnId,
+              order: String(newPosition),
+              position: newPosition,
+              updatedAt,
+              updatedBy: user.name,
+            }
           : c,
       ),
     );
@@ -297,14 +305,14 @@ export default function Board({
         prev.map((c) =>
           c.id === updated.id
             ? {
-              ...c,
-              title: updated.title,
-              description: updated.description,
-              priority: updated.priority,
-              assigneeId: updated.assigneeId,
-              assignee: updated.assignee,
-              updatedAt: updated.updatedAt || new Date().toISOString(),
-            }
+                ...c,
+                title: updated.title,
+                description: updated.description,
+                priority: updated.priority,
+                assigneeId: updated.assigneeId,
+                assignee: updated.assignee,
+                updatedAt: updated.updatedAt || new Date().toISOString(),
+              }
             : c,
         ),
       );
@@ -373,43 +381,47 @@ export default function Board({
   const getPriorityColor = (priority?: string | null) => {
     switch (priority?.toLowerCase()) {
       case "urgent":
-        return "bg-rose-100 text-rose-700 border-rose-200";
+        return "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300";
       case "high":
-        return "bg-amber-100 text-amber-800 border-amber-200";
+        return "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300";
       case "low":
-        return "bg-slate-100 text-slate-700 border-slate-200";
+        return "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)]";
       default:
-        return "bg-blue-100 text-blue-700 border-blue-200";
+        return "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]";
     }
   };
 
   return (
     <div className="space-y-4">
       {/* Header Bar */}
-      <div className="flex flex-col gap-4 rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">Task Board</h2>
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-bold text-[var(--foreground)]">
+                Task Board
+              </h2>
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 PostgreSQL Synced
               </span>
             </div>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-xs text-[var(--muted)]">
               Prisma source of truth with realtime WebSocket delivery
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
             <button
+              type="button"
               onClick={() => setIsAddingCard(!isAddingCard)}
-              className="rounded-full bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+              className="rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
             >
               {isAddingCard ? "Cancel" : "+ Add Ticket"}
             </button>
             <button
+              type="button"
               onClick={() => setIsAddingCol(!isAddingCol)}
-              className="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--card-hover)]"
             >
               {isAddingCol ? "Cancel" : "+ Add Column"}
             </button>
@@ -417,32 +429,35 @@ export default function Board({
         </div>
 
         {error ? (
-          <div className="rounded-2xl bg-rose-50 p-3 text-xs text-rose-700">
+          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300">
             {error}
           </div>
         ) : null}
 
         {/* Add Ticket Form */}
         {isAddingCard ? (
-          <form onSubmit={handleCreateCard} className="grid gap-3 rounded-2xl bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <form
+            onSubmit={handleCreateCard}
+            className="grid gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
             <input
               value={newCardTitle}
               onChange={(e) => setNewCardTitle(e.target.value)}
               placeholder="Ticket Title *"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-slate-400"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none focus:border-[var(--accent)]"
               required
             />
             <input
               value={newCardDesc}
               onChange={(e) => setNewCardDesc(e.target.value)}
               placeholder="Description (optional)"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-slate-400"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none focus:border-[var(--accent)]"
             />
             <div className="flex gap-2">
               <select
                 value={newCardPriority}
                 onChange={(e) => setNewCardPriority(e.target.value)}
-                className="w-1/2 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs outline-none"
+                className="w-1/2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-2 py-2 text-xs text-[var(--foreground)] outline-none"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
@@ -452,7 +467,7 @@ export default function Board({
               <select
                 value={newCardAssigneeId}
                 onChange={(e) => setNewCardAssigneeId(e.target.value)}
-                className="w-1/2 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs outline-none"
+                className="w-1/2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-2 py-2 text-xs text-[var(--foreground)] outline-none"
               >
                 <option value="">Unassigned</option>
                 {companyUsers.map((u) => (
@@ -466,7 +481,7 @@ export default function Board({
               <select
                 value={newCardColId}
                 onChange={(e) => setNewCardColId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs outline-none"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-2 py-2 text-xs text-[var(--foreground)] outline-none"
               >
                 {columns.map((col) => (
                   <option key={col.id} value={col.id}>
@@ -476,7 +491,7 @@ export default function Board({
               </select>
               <button
                 type="submit"
-                className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 whitespace-nowrap"
+                className="rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:opacity-95 whitespace-nowrap"
               >
                 Save
               </button>
@@ -486,17 +501,20 @@ export default function Board({
 
         {/* Add Column Form */}
         {isAddingCol ? (
-          <form onSubmit={handleCreateColumn} className="flex gap-2 rounded-2xl bg-slate-50 p-3">
+          <form
+            onSubmit={handleCreateColumn}
+            className="flex flex-wrap gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+          >
             <input
               value={newColName}
               onChange={(e) => setNewColName(e.target.value)}
               placeholder="Column Name (e.g. In Review, QA)"
-              className="w-full max-w-sm rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none"
+              className="w-full max-w-sm rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none focus:border-[var(--accent)]"
               required
             />
             <button
               type="submit"
-              className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+              className="rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:opacity-95"
             >
               Add
             </button>
@@ -506,15 +524,15 @@ export default function Board({
 
       {/* Kanban Board Columns */}
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] py-12 text-center text-sm text-[var(--muted)]">
           Loading board from PostgreSQL...
         </div>
       ) : columns.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-slate-300 p-12 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-12 text-center text-sm text-[var(--muted)]">
           No columns yet. Click &quot;+ Add Column&quot; above to create one.
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {columns.map((column) => {
             const colCards = cards
               .filter((c) => c.columnId === column.id)
@@ -531,22 +549,23 @@ export default function Board({
                     handleMoveCard(cardId, column.id);
                   }
                 }}
-                className="flex min-w-[260px] flex-col rounded-3xl border border-slate-200 bg-slate-50/90 p-4 shadow-sm"
+                className="flex min-w-[240px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-xs"
               >
                 {/* Column Header */}
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
                       {column.title}
                     </h3>
-                    <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
                       {colCards.length}
                     </span>
                   </div>
                   {columns.length > 1 ? (
                     <button
+                      type="button"
                       onClick={() => handleDeleteColumn(column.id)}
-                      className="text-slate-300 transition hover:text-rose-500 text-xs"
+                      className="text-[var(--muted-dark)] transition hover:text-rose-500 text-xs"
                       title="Delete column"
                     >
                       ✕
@@ -564,13 +583,13 @@ export default function Board({
                         e.dataTransfer.setData("text/plain", card.id)
                       }
                       onClick={() => setEditingCard(card)}
-                      className="group cursor-grab rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-slate-300 hover:shadow active:cursor-grabbing"
+                      className="group cursor-grab rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 shadow-xs transition hover:border-[var(--accent-border)] hover:bg-[var(--card-hover)] active:cursor-grabbing"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-600">
+                        <span className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                           {card.title}
                         </span>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1 shrink-0">
                           {card.priority ? (
                             <span
                               className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${getPriorityColor(
@@ -584,25 +603,25 @@ export default function Board({
                       </div>
 
                       {card.description ? (
-                        <p className="mt-1.5 text-xs text-slate-600 line-clamp-2">
+                        <p className="mt-1.5 text-xs text-[var(--muted)] line-clamp-2">
                           {card.description}
                         </p>
                       ) : null}
 
-                      <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+                      <div className="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 text-[11px] text-[var(--muted)]">
                         <span>
                           {card.assignee ? (
-                            <span className="inline-flex items-center gap-1 font-medium text-slate-700">
-                              <span className="h-4 w-4 rounded-full bg-indigo-100 text-indigo-700 text-[9px] font-bold flex items-center justify-center">
+                            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--foreground)]">
+                              <span className="h-4 w-4 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-[9px] font-bold flex items-center justify-center">
                                 {card.assignee.name.charAt(0).toUpperCase()}
                               </span>
                               {card.assignee.name}
                             </span>
                           ) : (
-                            <span className="text-slate-400">Unassigned</span>
+                            <span className="text-[var(--muted-dark)]">Unassigned</span>
                           )}
                         </span>
-                        <span>{formatTime(card.updatedAt)}</span>
+                        <span className="font-mono text-[10px]">{formatTime(card.updatedAt)}</span>
                       </div>
                     </div>
                   ))}
@@ -615,15 +634,16 @@ export default function Board({
 
       {/* Edit Ticket Modal */}
       {editingCard ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-bold text-slate-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+              <h3 className="text-base font-bold text-[var(--foreground)]">
                 Edit Ticket
               </h3>
               <button
+                type="button"
                 onClick={() => setEditingCard(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 ✕
               </button>
@@ -631,18 +651,22 @@ export default function Board({
 
             <div className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Title</label>
+                <label className="block text-xs font-semibold text-[var(--muted)]">
+                  Title
+                </label>
                 <input
                   value={editingCard.title}
                   onChange={(e) =>
                     setEditingCard({ ...editingCard, title: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                  className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Description</label>
+                <label className="block text-xs font-semibold text-[var(--muted)]">
+                  Description
+                </label>
                 <textarea
                   value={editingCard.description || ""}
                   onChange={(e) =>
@@ -652,13 +676,15 @@ export default function Board({
                     })
                   }
                   rows={3}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                  className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Priority</label>
+                  <label className="block text-xs font-semibold text-[var(--muted)]">
+                    Priority
+                  </label>
                   <select
                     value={editingCard.priority || "medium"}
                     onChange={(e) =>
@@ -667,7 +693,7 @@ export default function Board({
                         priority: e.target.value,
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none"
+                    className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--foreground)] outline-none"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -677,7 +703,9 @@ export default function Board({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Assignee</label>
+                  <label className="block text-xs font-semibold text-[var(--muted)]">
+                    Assignee
+                  </label>
                   <select
                     value={editingCard.assigneeId || ""}
                     onChange={(e) =>
@@ -686,7 +714,7 @@ export default function Board({
                         assigneeId: e.target.value || null,
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none"
+                    className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--foreground)] outline-none"
                   >
                     <option value="">Unassigned</option>
                     {companyUsers.map((u) => (
@@ -699,11 +727,11 @@ export default function Board({
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+            <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
               <button
                 type="button"
                 onClick={() => handleDeleteCard(editingCard.id)}
-                className="text-xs font-semibold text-rose-600 hover:underline"
+                className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline"
               >
                 Delete Ticket
               </button>
@@ -711,14 +739,14 @@ export default function Board({
                 <button
                   type="button"
                   onClick={() => setEditingCard(null)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--card-hover)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveEdit}
-                  className="rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                  className="rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:opacity-95"
                 >
                   Save Changes
                 </button>

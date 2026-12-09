@@ -88,11 +88,14 @@ export function middleware(request: NextRequest) {
   // Coarse role gate at the edge when access token claims are readable;
   // AuthGuard and backend APIs enforce cryptographic + DB role checks as well.
   if (hasValidAccessToken && claims?.role) {
-    if (matchesPrefix(pathname, ["/admin"]) && claims.role !== "super_admin") {
+    if (
+      matchesPrefix(pathname, ["/admin", "/playground/companies"]) &&
+      claims.role !== "super_admin"
+    ) {
       return NextResponse.redirect(new URL("/playground", request.url));
     }
     if (
-      matchesPrefix(pathname, ["/company"]) &&
+      matchesPrefix(pathname, ["/company", "/playground/team"]) &&
       claims.role !== "company_admin" &&
       claims.role !== "super_admin"
     ) {

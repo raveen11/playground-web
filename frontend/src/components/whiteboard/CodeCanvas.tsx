@@ -23,6 +23,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { CodeLanguage, Position, Size } from "@kanban/shared";
+import { useTheme } from "@/components/ThemeProvider";
 import { useWhiteboard } from "../../features/collaboration/hooks/useWhiteboard";
 import {
   createCodeElement,
@@ -58,6 +59,7 @@ export interface CodeCanvasProps {
   userId: string;
   userName: string;
   wsUrl: string;
+  onLeave?: () => void;
 }
 
 export function CodeCanvas(props: CodeCanvasProps) {
@@ -68,7 +70,8 @@ export function CodeCanvas(props: CodeCanvasProps) {
   );
 }
 
-function CodeCanvasInner({ documentId, userId, userName, wsUrl }: CodeCanvasProps) {
+function CodeCanvasInner({ documentId, userId, userName, wsUrl, onLeave }: CodeCanvasProps) {
+  const { isDark } = useTheme();
   const {
     document,
     isConnected,
@@ -307,36 +310,50 @@ function CodeCanvasInner({ documentId, userId, userName, wsUrl }: CodeCanvasProp
   );
 
   const nodeTypes = useMemo(() => ({ [CODE_NODE_TYPE]: CodeEditorNode }), []);
-  console.log('ABCD-nodes',nodes,nodeTypes)
+
   return (
     <CollabSessionProvider value={session}>
-      <div className="flex h-screen flex-col bg-slate-50">
-        <header className="border-b border-slate-200 bg-white px-6 py-3">
-          <div className="flex items-center justify-between gap-4">
+      <div className="flex h-[calc(100vh-5.5rem)] min-h-[540px] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] shadow-sm">
+        <header className="border-b border-[var(--border)] bg-[var(--card)] px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="text-lg font-semibold text-slate-900">Code Canvas</h1>
-              <p className="text-xs text-slate-500">
-                {documentId} · {nodes.length} {nodes.length === 1 ? "block" : "blocks"}
+              <h2 className="text-base font-bold text-[var(--foreground)]">
+                Collaborative Code Canvas
+              </h2>
+              <p className="font-mono text-xs text-[var(--muted)]">
+                {documentId} · {nodes.length}{" "}
+                {nodes.length === 1 ? "block" : "blocks"}
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <span
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                  isConnected ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+                className={`rounded-xl border px-3 py-1.5 text-xs font-semibold ${
+                  isConnected
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                    : "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
                 }`}
               >
-                {isConnected ? "✓ Connected" : "✗ Disconnected"}
+                {isConnected ? "● Connected" : "○ Disconnected"}
               </span>
-              <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs text-slate-700">
+              <span className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)]">
                 {userName}
               </span>
+              {onLeave ? (
+                <button
+                  type="button"
+                  onClick={onLeave}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--card-hover)] transition-colors"
+                >
+                  Switch Canvas
+                </button>
+              ) : null}
             </div>
           </div>
         </header>
 
         {error && (
-          <div className="border-b border-red-200 bg-red-50 px-6 py-2 text-xs text-red-800">
+          <div className="border-b border-rose-500/30 bg-rose-500/10 px-6 py-2 text-xs text-rose-700 dark:text-rose-300">
             {error}
           </div>
         )}
@@ -344,7 +361,7 @@ function CodeCanvasInner({ documentId, userId, userName, wsUrl }: CodeCanvasProp
         <div className="flex min-h-0 flex-1">
           <NodePalette />
 
-          <div className="relative min-w-0 flex-1" onDrop={handleDrop} onDragOver={handleDragOver}>
+          <div className="relative min-w-0 flex-1 bg-[var(--surface)]" onDrop={handleDrop} onDragOver={handleDragOver}>
             <ReactFlow<CodeEditorNodeType>
               nodes={nodes}
               nodeTypes={nodeTypes}
@@ -352,6 +369,7 @@ function CodeCanvasInner({ documentId, userId, userName, wsUrl }: CodeCanvasProp
               onNodeDragStart={handleNodeDragStart}
               onNodeDrag={handleNodeDrag}
               onNodeDragStop={handleNodeDragStop}
+              colorMode={isDark ? "dark" : "light"}
               nodesConnectable={false}
               // Monaco owns Delete and Backspace; nodes are removed from the
               // header button instead.
@@ -361,14 +379,24 @@ function CodeCanvasInner({ documentId, userId, userName, wsUrl }: CodeCanvasProp
               selectionOnDrag
               panOnScroll
             >
-              <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="#cbd5e1" />
+              <Background
+                variant={BackgroundVariant.Dots}
+                gap={18}
+                size={1}
+                color={isDark ? "#334155" : "#cbd5e1"}
+              />
               <Controls showInteractive={false} />
-              <MiniMap pannable zoomable nodeColor="#94a3b8" className="!bg-white" />
+              <MiniMap
+                pannable
+                zoomable
+                nodeColor={isDark ? "#38bdf8" : "#0369a1"}
+                className="!border !border-[var(--border)] !bg-[var(--card)]"
+              />
             </ReactFlow>
 
             {isLoading && (
-              <div className="absolute inset-0 grid place-items-center bg-slate-50/80">
-                <p className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">
+              <div className="absolute inset-0 grid place-items-center bg-[var(--background)]/80 backdrop-blur-xs">
+                <p className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--foreground)] shadow-sm">
                   Connecting to canvas…
                 </p>
               </div>
@@ -376,7 +404,7 @@ function CodeCanvasInner({ documentId, userId, userName, wsUrl }: CodeCanvasProp
 
             {!isLoading && nodes.length === 0 && (
               <div className="pointer-events-none absolute inset-0 grid place-items-center">
-                <p className="rounded-lg border border-dashed border-slate-300 bg-white/80 px-5 py-3 text-sm text-slate-500">
+                <p className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--card)]/90 px-5 py-3 text-sm text-[var(--muted)]">
                   Drag a code block from the left onto the canvas
                 </p>
               </div>
@@ -384,7 +412,7 @@ function CodeCanvasInner({ documentId, userId, userName, wsUrl }: CodeCanvasProp
           </div>
         </div>
 
-        <footer className="border-t border-slate-200 bg-white px-6 py-2 text-xs text-slate-500">
+        <footer className="border-t border-[var(--border)] bg-[var(--card)] px-5 py-2 text-xs text-[var(--muted)]">
           Drag a block from the palette to add an editor · drag a block header to move it · select a
           block to resize · type to sync with everyone in real time
         </footer>

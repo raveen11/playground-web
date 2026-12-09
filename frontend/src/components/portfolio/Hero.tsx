@@ -221,21 +221,21 @@ socket.on("presence:update", syncActiveCollaborators);`,
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
-                    href="/playground"
+                    href="/playground/kanban"
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition-colors whitespace-nowrap"
                   >
                     <span>Kanban</span>
                     <IconArrowUpRight className="w-3 h-3" />
                   </Link>
                   <Link
-                    href="/whiteboard"
+                    href="/playground/whiteboard"
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors whitespace-nowrap"
                   >
                     <span>Code Canvas</span>
                     <IconArrowUpRight className="w-3 h-3" />
                   </Link>
                   <Link
-                    href="/document"
+                    href="/playground/document"
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 transition-colors whitespace-nowrap"
                   >
                     <span>RAG Docs</span>

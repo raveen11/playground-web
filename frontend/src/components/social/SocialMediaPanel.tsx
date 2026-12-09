@@ -61,38 +61,44 @@ export default function SocialMediaPanel() {
   };
 
   return (
-    <div className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex items-center justify-between">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-[var(--foreground)]">
             Company Social Media
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted)]">
             Connected brand profiles in PostgreSQL
           </p>
         </div>
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="rounded-full bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+          className="rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-95"
         >
           {isOpen ? "Cancel" : "+ Add"}
         </button>
       </div>
 
       {error ? (
-        <div className="mt-3 rounded-2xl bg-rose-50 p-2.5 text-xs text-rose-700">
+        <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-2.5 text-xs text-rose-700 dark:text-rose-300">
           {error}
         </div>
       ) : null}
 
       {isOpen ? (
-        <form onSubmit={handleAdd} className="mt-4 space-y-3 rounded-2xl bg-slate-50 p-4">
+        <form
+          onSubmit={handleAdd}
+          className="mt-4 space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4"
+        >
           <div>
-            <label className="block text-xs font-medium text-slate-700">Platform</label>
+            <label className="block text-xs font-medium text-[var(--muted)]">
+              Platform
+            </label>
             <select
               value={platform}
               onChange={(e) => setPlatform(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none"
+              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--foreground)] outline-none"
             >
               <option value="Twitter / X">Twitter / X</option>
               <option value="LinkedIn">LinkedIn</option>
@@ -105,27 +111,31 @@ export default function SocialMediaPanel() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700">Username / Handle</label>
+            <label className="block text-xs font-medium text-[var(--muted)]">
+              Username / Handle
+            </label>
             <input
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="@company"
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none"
+              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700">Profile URL</label>
+            <label className="block text-xs font-medium text-[var(--muted)]">
+              Profile URL
+            </label>
             <input
               value={profileUrl}
               onChange={(e) => setProfileUrl(e.target.value)}
               placeholder="https://x.com/company"
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none"
+              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700">
+            <label className="block text-xs font-medium text-[var(--muted)]">
               Access Token (Stored safely, not exposed on GET)
             </label>
             <input
@@ -133,13 +143,13 @@ export default function SocialMediaPanel() {
               value={accessToken}
               onChange={(e) => setAccessToken(e.target.value)}
               placeholder="Optional API token"
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none"
+              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-dark)] outline-none"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-blue-600 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+            className="w-full rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 py-2 text-xs font-semibold text-white transition hover:opacity-95"
           >
             Save to PostgreSQL
           </button>
@@ -148,34 +158,41 @@ export default function SocialMediaPanel() {
 
       <div className="mt-4 space-y-2">
         {loading ? (
-          <p className="text-xs text-slate-400">Loading accounts...</p>
+          <p className="text-xs text-[var(--muted-dark)]">Loading accounts...</p>
         ) : items.length === 0 ? (
-          <p className="text-xs text-slate-400">No social media accounts connected.</p>
+          <p className="text-xs text-[var(--muted-dark)]">
+            No social media accounts connected.
+          </p>
         ) : (
           items.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between rounded-2xl bg-slate-50 px-3 py-2.5 text-xs text-slate-700"
+              className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2.5 text-xs text-[var(--foreground)]"
             >
-              <div>
-                <span className="font-semibold text-slate-900">{item.platform}</span>
+              <div className="min-w-0 truncate">
+                <span className="font-semibold text-[var(--foreground)]">
+                  {item.platform}
+                </span>
                 {item.username ? (
-                  <span className="ml-1 text-slate-500">({item.username})</span>
+                  <span className="ml-1 text-[var(--muted)]">
+                    ({item.username})
+                  </span>
                 ) : null}
                 {item.profileUrl ? (
                   <a
                     href={item.profileUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="ml-2 text-blue-600 hover:underline"
+                    className="ml-2 text-[var(--accent)] hover:underline"
                   >
                     view
                   </a>
                 ) : null}
               </div>
               <button
+                type="button"
                 onClick={() => handleDelete(item.id)}
-                className="text-slate-400 transition hover:text-rose-600"
+                className="text-[var(--muted-dark)] transition hover:text-rose-500 ml-2"
                 title="Delete"
               >
                 ✕

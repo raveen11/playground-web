@@ -42,13 +42,23 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-12">
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden p-8 border border-gray-100 dark:border-gray-700 transition-all">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--background)] px-4 py-12">
+      <div className="max-w-md w-full bg-[var(--card)] rounded-2xl shadow-xl overflow-hidden p-8 border border-[var(--border)] transition-all">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+          >
+            <span>←</span>
+            <span>Back to Portfolio</span>
+          </Link>
+        </div>
+
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
+          <h2 className="text-3xl font-extrabold text-[var(--foreground)]">
             Create an Account
           </h2>
-          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          <p className="mt-2 text-sm text-[var(--muted)]">
             Start collaborating with your team today
           </p>
         </div>
@@ -56,7 +66,7 @@ export default function SignupPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-2 gap-4">
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-[var(--foreground)]">
                 Company Name
               </label>
               <input
@@ -64,12 +74,12 @@ export default function SignupPage() {
                 required
                 value={formData.companyName}
                 onChange={handleChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white sm:text-sm"
+                className="mt-1 block w-full px-3 py-2.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-xl shadow-sm focus:outline-none focus:border-[var(--accent)] sm:text-sm"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-[var(--foreground)]">
                 Company Slug (workspace URL)
               </label>
               <input
@@ -80,12 +90,12 @@ export default function SignupPage() {
                 value={formData.companySlug}
                 onChange={handleChange}
                 placeholder="my-company"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white sm:text-sm"
+                className="mt-1 block w-full px-3 py-2.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-xl shadow-sm focus:outline-none focus:border-[var(--accent)] sm:text-sm"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-[var(--foreground)]">
                 Your Full Name
               </label>
               <input
@@ -93,12 +103,12 @@ export default function SignupPage() {
                 required
                 value={formData.name}
                 onChange={handleChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white sm:text-sm"
+                className="mt-1 block w-full px-3 py-2.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-xl shadow-sm focus:outline-none focus:border-[var(--accent)] sm:text-sm"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-[var(--foreground)]">
                 Email address
               </label>
               <input
@@ -107,12 +117,12 @@ export default function SignupPage() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white sm:text-sm"
+                className="mt-1 block w-full px-3 py-2.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-xl shadow-sm focus:outline-none focus:border-[var(--accent)] sm:text-sm"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-[var(--foreground)]">
                 Password
               </label>
               <input
@@ -122,13 +132,13 @@ export default function SignupPage() {
                 minLength={8}
                 value={formData.password}
                 onChange={handleChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white sm:text-sm"
+                className="mt-1 block w-full px-3 py-2.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-xl shadow-sm focus:outline-none focus:border-[var(--accent)] sm:text-sm"
               />
             </div>
           </div>
 
           {error && (
-            <div className="text-red-500 text-sm font-medium bg-red-50 dark:bg-red-900/30 p-3 rounded-lg border border-red-200 dark:border-red-800">
+            <div className="text-rose-700 dark:text-rose-300 text-sm font-medium bg-rose-500/10 p-3 rounded-xl border border-rose-500/30">
               {error}
             </div>
           )}
@@ -137,7 +147,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 transition-all transform active:scale-[0.98]"
+              className="w-full flex justify-center py-3 px-4 rounded-xl shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:opacity-95 disabled:opacity-50 transition-all"
             >
               {isLoading ? "Creating account..." : "Sign up"}
             </button>
@@ -145,11 +155,11 @@ export default function SignupPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-[var(--muted)]">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+              className="font-medium text-[var(--accent)] hover:underline transition-colors"
             >
               Sign in
             </Link>
