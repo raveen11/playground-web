@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Task, TaskService } from "../05-async-services/taskService";
 
 interface TaskListProps {
@@ -10,22 +10,22 @@ export function TaskList({ service }: TaskListProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadTasks = async () => {
+  const loadTasks = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       const data = await service.fetchTasks();
       setTasks(data);
-    } catch (err: any) {
-      setError(err.message || "Failed to load tasks");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to load tasks");
     } finally {
       setLoading(false);
     }
-  };
+  }, [service]);
 
   useEffect(() => {
     loadTasks();
-  }, []);
+  }, [loadTasks]);
 
   if (loading) {
     return <div role="status">Loading tasks...</div>;
