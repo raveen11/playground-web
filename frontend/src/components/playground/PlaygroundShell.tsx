@@ -266,9 +266,8 @@ function SidebarContent({
             title={wsConnected ? "Realtime WebSocket online" : "WebSocket offline"}
           >
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                wsConnected ? "bg-emerald-500" : "bg-amber-500"
-              }`}
+              className={`h-1.5 w-1.5 rounded-full ${wsConnected ? "bg-emerald-500" : "bg-amber-500"
+                }`}
             />
             <span>v0.1</span>
           </span>
@@ -319,30 +318,27 @@ function SidebarContent({
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
-                    className={`group relative flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-all ${
-                      active
-                        ? "bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] font-semibold shadow-xs"
-                        : "border border-transparent text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-                    }`}
+                    className={`group relative flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-all ${active
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] font-semibold shadow-xs"
+                      : "border border-transparent text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
+                      }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <Icon
-                        className={`h-4 w-4 shrink-0 transition-colors ${
-                          active
-                            ? "text-[var(--accent)]"
-                            : "text-[var(--muted-dark)] group-hover:text-[var(--foreground)]"
-                        }`}
+                        className={`h-4 w-4 shrink-0 transition-colors ${active
+                          ? "text-[var(--accent)]"
+                          : "text-[var(--muted-dark)] group-hover:text-[var(--foreground)]"
+                          }`}
                       />
                       <span className="truncate">{item.label}</span>
                     </span>
 
                     {item.badge ? (
                       <span
-                        className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider ${
-                          active
-                            ? "bg-[var(--accent)]/15 text-[var(--accent)]"
-                            : "border border-[var(--border-subtle)] bg-[var(--background)] text-[var(--muted-dark)]"
-                        }`}
+                        className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider ${active
+                          ? "bg-[var(--accent)]/15 text-[var(--accent)]"
+                          : "border border-[var(--border-subtle)] bg-[var(--background)] text-[var(--muted-dark)]"
+                          }`}
                       >
                         {item.badge}
                       </span>
@@ -518,9 +514,8 @@ function PlaygroundLayoutInner({ children }: { children: React.ReactNode }) {
 
             <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs">
               <span
-                className={`h-2 w-2 rounded-full ${
-                  wsConnected ? "bg-emerald-500" : "bg-amber-500"
-                }`}
+                className={`h-2 w-2 rounded-full ${wsConnected ? "bg-emerald-500" : "bg-amber-500"
+                  }`}
                 title={wsConnected ? "WebSocket connected" : "WebSocket offline"}
               />
               <span className="hidden md:inline font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-dark)]">
