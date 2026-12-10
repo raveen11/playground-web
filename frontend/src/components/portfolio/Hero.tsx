@@ -4,247 +4,354 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   IconArrowRight,
-  IconTerminal,
-  IconZap,
-  IconLayers,
-  IconCheck,
   IconArrowUpRight,
+  IconGithub,
+  IconLinkedin,
+  IconMail,
 } from "./Icons";
 
-type HeroTab = "engineer" | "stack" | "architecture" | "realtime";
+type SnapshotTab = "overview" | "systems" | "credentials";
+
+const CAREER_METRICS = [
+  { value: "6+ Years", label: "Frontend & Full-Stack" },
+  { value: "Ekbana", label: "Current • Cloud / Frontend" },
+  { value: "4+ Years", label: "Frontend Lead @ Treeleaf" },
+  { value: "6+ Apps", label: "Production Platforms Shipped" },
+];
 
 export default function Hero() {
-  const [activeTab, setActiveTab] = useState<HeroTab>("engineer");
-  const [copied, setCopied] = useState(false);
-
-  const codeSnippets: Record<HeroTab, string> = {
-    engineer: `const engineer = {
-  name: "Raveen Neupane",
-  title: "Frontend / Full-Stack Engineer",
-  currentRole: "Software Engineer & Frontend Team Lead @ Treeleaf",
-  focus: ["Realtime Systems", "Developer Tooling", "AI / RAG"],
-  principles: ["Type-Safe Contracts", "Low-Latency UX", "Clean Boundaries"],
-  status: "Open to impactful engineering roles & collaborations"
-};`,
-    stack: `const techStack = {
-  frontend: ["React 19", "Next.js 15", "TypeScript", "Tailwind CSS"],
-  editors: ["Monaco Editor", "React Flow", "HTML5 Canvas"],
-  backend: ["Node.js", "Express 5", "Zod", "JWT + HttpOnly Cookies"],
-  realtime: ["WebSockets (ws)", "Multiplayer Sync", "Room Presence"],
-  storage: ["PostgreSQL", "Prisma ORM", "Supabase", "pgvector"]
-};`,
-    architecture: `// Playground Web Monorepo Architecture
-// [Client]   Next.js 15 + React 19 (Edge Auth Middleware)
-//               │ REST (HttpOnly Cookies) + WS Multiplexing
-//               ▼
-// [Gateway]  Node.js + Express + WebSocket Hub
-//               │ Prisma ORM + pgvector
-//               ▼
-// [Storage]  PostgreSQL (Supabase) + In-Memory Room State`,
-    realtime: `// Single-Pipe WebSocket Room Protocol
-socket.send({
-  type: "room:join",
-  boardId: "workspace-uuid",
-  user: { id, name, role: "admin" }
-});
-
-// Broadcast optimistic Kanban / Canvas / Chat deltas
-socket.on("card:move", applyOptimisticBoardState);
-socket.on("presence:update", syncActiveCollaborators);`,
-  };
-
-  const tabMeta: { id: HeroTab; label: string }[] = [
-    { id: "engineer", label: "engineer.ts" },
-    { id: "stack", label: "techStack.ts" },
-    { id: "architecture", label: "architecture.ts" },
-    { id: "realtime", label: "realtime.ts" },
-  ];
-
-  const stats = [
-    { value: "4+ Years", label: "Production Engineering", accent: "text-sky-600 dark:text-sky-400" },
-    { value: "Team Lead", label: "Frontend @ Treeleaf", accent: "text-indigo-600 dark:text-indigo-400" },
-    { value: "5 Live Labs", label: "Interactive Playground", accent: "text-emerald-600 dark:text-emerald-400" },
-    { value: "Full-Stack", label: "Realtime + AI / RAG", accent: "text-amber-600 dark:text-amber-400" },
-  ];
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(codeSnippets[activeTab]);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const [activeTab, setActiveTab] = useState<SnapshotTab>("overview");
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Ambient background grid & color glows */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
-      <div className="absolute -top-24 left-1/4 w-[560px] h-[420px] bg-sky-500/12 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-1/6 w-[480px] h-[360px] bg-indigo-500/12 blur-[140px] rounded-full pointer-events-none" />
+    <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 border-b border-[var(--border)] bg-[var(--background)]">
+      {/* Subtle architectural dot backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-dot-matrix opacity-45 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_80%)]"
+      />
 
-      <div className="portfolio-container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-14 items-center">
-          {/* Left Column: Bio & Calls to Action */}
-          <div className="lg:col-span-6 space-y-7">
-            {/* Availability status badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono border border-emerald-600/30 dark:border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-              <span>Available for engineering leadership &amp; full-stack roles</span>
+      <div className="portfolio-container relative z-10 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Personal Introduction */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--muted)] shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="text-[var(--foreground)] font-semibold">
+                Ekbana Solutions
+              </span>
+              <span className="text-[var(--muted-dark)]">&middot;</span>
+              <span>Cloud / Frontend Engineer (June 2026 — Present)</span>
             </div>
 
-            {/* Main Headings */}
-            <div className="space-y-3">
-              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.08]">
-                Hi, I&apos;m{" "}
-                <span className="gradient-text">Raveen Neupane</span>
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-[var(--foreground)] leading-[1.08]">
+                Hi, I&apos;m Rabin Neupane.
+                <span className="block mt-2 text-2xl sm:text-3xl lg:text-[2rem] font-semibold text-[var(--muted)] leading-snug">
+                  I engineer cloud-ready, real-time &amp; collaborative web software.
+                </span>
               </h1>
-              <p className="text-xl sm:text-2xl font-semibold text-[var(--accent)] font-mono">
-                Frontend / Full-Stack Engineer
-              </p>
             </div>
 
-            {/* Core Value Proposition */}
-            <div className="space-y-3 max-w-2xl">
-              <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-                I design and engineer resilient web applications with{" "}
-                <span className="text-[var(--foreground)] font-medium">React, Next.js, TypeScript, and Node.js</span>{" "}
-                — combining crisp interfaces with real-time multiplayer systems and AI-powered tooling.
-              </p>
-              <p className="text-sm text-[var(--muted-dark)] leading-relaxed font-mono">
-                Currently exploring distributed WebSocket architectures, collaborative code canvases, and vector RAG pipelines.
-              </p>
-            </div>
+            <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
+              Cloud &amp; Frontend Engineer with 6+ years building scalable products with{" "}
+              <span className="text-[var(--foreground)] font-medium">
+                React, Next.js, TypeScript, Redux, Zustand, and TanStack Query
+              </span>
+              . Previously Frontend Team Lead at{" "}
+              <span className="text-[var(--foreground)] font-medium">
+                Treeleaf Technologies
+              </span>{" "}
+              delivering AI workflows, MQTT &amp; Protobuf messaging, WebRTC calling, Google Docs-style editors, and desktop apps.
+            </p>
 
-            {/* Generous, Full-Sized Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+            {/* Primary & Secondary Actions */}
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 font-semibold text-sm transition-all shadow-lg shadow-black/15 whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 font-semibold text-sm shadow-sm transition-colors whitespace-nowrap"
               >
-                <span>Explore My Work</span>
+                <span>Explore Projects</span>
                 <IconArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="#experience"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--surface)] font-semibold text-sm transition-colors whitespace-nowrap"
+              >
+                <span>Career Timeline</span>
               </a>
 
               <Link
                 href="/playground"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:from-sky-500 hover:to-indigo-500 dark:hover:from-sky-400 dark:hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-600/25 transition-all whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white font-semibold text-sm transition-colors whitespace-nowrap"
               >
-                <IconZap className="w-4 h-4" />
-                <span>Launch Playground</span>
+                <span>Live Workspace</span>
+                <IconArrowUpRight className="w-4 h-4" />
               </Link>
+            </div>
 
+            {/* Direct Contact Strip */}
+            <div className="pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--muted)]">
               <a
-                href="#engineering"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-semibold text-sm hover:border-[var(--accent)] hover:bg-[var(--card-hover)] transition-all whitespace-nowrap"
+                href="mailto:neupane.rabin11@gmail.com"
+                className="inline-flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors"
               >
-                <IconLayers className="w-4 h-4 text-[var(--accent)]" />
-                <span>View Architecture</span>
+                <IconMail className="w-4 h-4 text-[var(--accent)]" />
+                <span>neupane.rabin11@gmail.com</span>
+              </a>
+              <a
+                href="https://github.com/raveen11"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors"
+              >
+                <IconGithub className="w-4 h-4" />
+                <span>github.com/raveen11</span>
+              </a>
+              <a
+                href="https://linkedin.com/in/raveen11"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors"
+              >
+                <IconLinkedin className="w-4 h-4" />
+                <span>linkedin.com/in/raveen11</span>
               </a>
             </div>
+          </div>
 
-            {/* Key Snapshot Stats */}
-            <div className="pt-6 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--card)]/70 p-3.5 hover:border-[var(--accent-border)] transition-colors"
-                >
-                  <div className={`font-mono text-base sm:text-lg font-bold ${stat.accent}`}>
-                    {stat.value}
+          {/* Right Column: Interactive Engineering Profile Card */}
+          <div className="lg:col-span-5">
+            <div className="card-elevated rounded-2xl overflow-hidden">
+              {/* Card Top Identity Header */}
+              <div className="p-5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-mono text-sm font-bold flex items-center justify-center shrink-0">
+                    RN
                   </div>
-                  <div className="text-xs text-[var(--muted)] mt-0.5">{stat.label}</div>
+                  <div>
+                    <p className="text-sm font-bold text-[var(--foreground)]">
+                      Rabin Neupane
+                    </p>
+                    <p className="text-xs text-[var(--muted)]">
+                      Kathmandu, Nepal &middot; +977 9842510254
+                    </p>
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Interactive Code Editor Panel */}
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[var(--code-border)] bg-[var(--code-bg)] shadow-2xl shadow-sky-950/20 overflow-hidden">
-              {/* Window Header */}
-              <div className="px-5 py-3.5 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-3 h-3 rounded-full bg-rose-500/90" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500/90" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/90" />
-                  <span className="ml-2 font-mono text-xs text-slate-400 flex items-center gap-1.5">
-                    <IconTerminal className="w-3.5 h-3.5 text-sky-400" />
-                    <span>workspace/{activeTab}.ts</span>
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-900 hover:bg-slate-800 text-xs font-mono text-slate-300 hover:text-white transition-colors whitespace-nowrap"
-                  title="Copy snippet"
-                >
-                  {copied ? (
-                    <>
-                      <IconCheck className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied</span>
-                    </>
-                  ) : (
-                    <span>Copy Code</span>
-                  )}
-                </button>
-              </div>
-
-              {/* Tabs */}
-              <div className="flex overflow-x-auto border-b border-slate-800 bg-slate-900/60 text-xs font-mono">
-                {tabMeta.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 py-2.5 border-r border-slate-800 transition-colors whitespace-nowrap ${
-                      activeTab === tab.id
-                        ? "bg-[var(--code-bg)] text-sky-400 border-b-2 border-b-sky-400 font-semibold"
-                        : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Code Body */}
-              <div className="p-5 sm:p-6 bg-[var(--code-bg)] overflow-x-auto text-xs sm:text-[13px] font-mono leading-relaxed text-[var(--code-fg)] min-h-[240px]">
-                <pre>
-                  <code>{codeSnippets[activeTab]}</code>
-                </pre>
-              </div>
-
-              {/* Bottom Quick Links to Playground Modules */}
-              <div className="p-4 border-t border-slate-800 bg-slate-950/60 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-                <span className="flex items-center gap-2 text-slate-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Interactive Modules</span>
+                <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] shrink-0">
+                  CV Profile
                 </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    href="/playground/kanban"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition-colors whitespace-nowrap"
+              </div>
+
+              {/* Interactive Snapshot Tabs */}
+              <div className="px-5 pt-4 border-b border-[var(--border-subtle)] flex gap-1.5">
+                {(
+                  [
+                    { id: "overview", label: "Current & Past" },
+                    { id: "systems", label: "Production Work" },
+                    { id: "credentials", label: "Stack & Degree" },
+                  ] as const
+                ).map((tab) => {
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`px-3 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-colors ${
+                        active
+                          ? "border-[var(--accent)] text-[var(--foreground)] bg-[var(--surface)]/60"
+                          : "border-transparent text-[var(--muted)] hover:text-[var(--foreground)]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Tab Content */}
+              <div className="p-5 min-h-[250px] flex flex-col justify-between gap-4">
+                {activeTab === "overview" && (
+                  <div className="space-y-4">
+                    <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-mono text-[var(--accent)]">
+                          June 2026 — Present
+                        </span>
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                          Current
+                        </span>
+                      </div>
+                      <p className="text-sm font-bold text-[var(--foreground)]">
+                        Cloud / Frontend Engineer
+                      </p>
+                      <p className="text-xs text-[var(--muted)]">
+                        Ekbana Solutions &middot; Cloud-integrated React &amp; Next.js engineering
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-1">
+                      <span className="text-xs font-mono text-[var(--muted-dark)]">
+                        Dec 2021 — Feb 2026
+                      </span>
+                      <p className="text-sm font-bold text-[var(--foreground)]">
+                        Software Engineer I / Frontend Team Lead
+                      </p>
+                      <p className="text-xs text-[var(--muted)]">
+                        Treeleaf Technologies &middot; AI Workflows, Paper Editor, MQTT, WebRTC
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-1">
+                      <span className="text-xs font-mono text-[var(--muted-dark)]">
+                        Jan 2020 — Nov 2021
+                      </span>
+                      <p className="text-sm font-bold text-[var(--foreground)]">
+                        ReactJS Developer
+                      </p>
+                      <p className="text-xs text-[var(--muted)]">
+                        Asterdio Inc. &amp; Skyward Nepal &middot; SaaS &amp; eCommerce platforms
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === "systems" && (
+                  <div className="space-y-3">
+                    {[
+                      {
+                        name: "Anydone Collaboration & PM",
+                        meta: "Paper Editor • MQTT / Protobuf • WebRTC • Electron / Tauri",
+                        href: "https://app.anydone.com",
+                      },
+                      {
+                        name: "Flowcess.ai Automation",
+                        meta: "AI Agents • Visual Workflow Console • Chat Plugin",
+                        href: "https://flowcess.ai",
+                      },
+                      {
+                        name: "Buyparts24, BuyGro & Basobaas",
+                        meta: "Production React + Redux Commerce & Real Estate SaaS",
+                        href: "https://buyparts24.com",
+                      },
+                      {
+                        name: "Interactive Engineering Playground",
+                        meta: "Live Kanban, Chat, Paper Editor, Canvas & Repo Inspector",
+                        href: "/playground",
+                        internal: true,
+                      },
+                    ].map((sys) => (
+                      <div
+                        key={sys.name}
+                        className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between gap-3"
+                      >
+                        <div>
+                          <p className="text-sm font-semibold text-[var(--foreground)]">
+                            {sys.name}
+                          </p>
+                          <p className="text-xs text-[var(--muted)] mt-0.5">
+                            {sys.meta}
+                          </p>
+                        </div>
+                        {sys.internal ? (
+                          <Link
+                            href={sys.href}
+                            className="p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--accent)] hover:border-[var(--accent-border)] shrink-0"
+                            aria-label={`Open ${sys.name}`}
+                          >
+                            <IconArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        ) : (
+                          <a
+                            href={sys.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--accent)] hover:border-[var(--accent-border)] shrink-0"
+                            aria-label={`Visit ${sys.name}`}
+                          >
+                            <IconArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {activeTab === "credentials" && (
+                  <div className="space-y-4">
+                    <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-1">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)]">
+                        Education (2016 — 2021)
+                      </span>
+                      <p className="text-sm font-bold text-[var(--foreground)]">
+                        BSc Computer Science &amp; Information Technology
+                      </p>
+                      <p className="text-xs text-[var(--muted)]">
+                        Tribhuwan University &middot; Kathmandu, Nepal
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[var(--muted-dark)]">
+                        Core Engineering Stack
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          "ReactJS",
+                          "Next.js",
+                          "TypeScript",
+                          "Redux / Zustand",
+                          "React Query",
+                          "MQTT & Protobuf",
+                          "WebRTC / Janus",
+                          "Electron / Tauri",
+                          "Microfrontends",
+                          "Vite",
+                          "AWS / Docker",
+                          "Jest & RTL",
+                        ].map((item) => (
+                          <span
+                            key={item}
+                            className="px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--muted)]">
+                  <span>Updated for Ekbana Solutions role</span>
+                  <a
+                    href="#contact"
+                    className="font-semibold text-[var(--accent)] hover:underline"
                   >
-                    <span>Kanban</span>
-                    <IconArrowUpRight className="w-3 h-3" />
-                  </Link>
-                  <Link
-                    href="/playground/whiteboard"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors whitespace-nowrap"
-                  >
-                    <span>Code Canvas</span>
-                    <IconArrowUpRight className="w-3 h-3" />
-                  </Link>
-                  <Link
-                    href="/playground/document"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 transition-colors whitespace-nowrap"
-                  >
-                    <span>RAG Docs</span>
-                    <IconArrowUpRight className="w-3 h-3" />
-                  </Link>
+                    Get in touch &rarr;
+                  </a>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Career Highlights Metrics Bar */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {CAREER_METRICS.map((metric) => (
+            <div
+              key={metric.label}
+              className="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] flex flex-col gap-1"
+            >
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+                {metric.value}
+              </span>
+              <span className="text-xs font-medium text-[var(--muted)]">
+                {metric.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

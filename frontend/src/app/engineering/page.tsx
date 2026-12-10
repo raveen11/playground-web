@@ -2,14 +2,14 @@ import Link from "next/link";
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import EngineeringSection from "@/components/portfolio/EngineeringSection";
-import EngineeringLabs from "@/components/portfolio/EngineeringLabs";
-import SystemHighlights from "@/components/portfolio/SystemHighlights";
-import { IconZap } from "@/components/portfolio/Icons";
+import TechStackSection from "@/components/portfolio/TechStackSection";
+import PlaygroundSection from "@/components/portfolio/PlaygroundSection";
+import { IconArrowRight } from "@/components/portfolio/Icons";
 
 export const metadata = {
-  title: "Engineering & Architecture — Raveen Neupane",
+  title: "Engineering & Architecture — Rabin Neupane",
   description:
-    "In-depth technical architecture, realtime WebSocket multiplexing protocols, and full-stack systems engineering by Raveen Neupane.",
+    "Frontend architecture, real-time MQTT/Protobuf/WebRTC messaging, microfrontends, and full-stack workspace engineering by Rabin Neupane.",
 };
 
 export default function EngineeringPage() {
@@ -17,50 +17,42 @@ export default function EngineeringPage() {
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <Navbar />
 
-      <main className="pt-32 pb-20">
-        <div className="portfolio-container space-y-12">
-          {/* Header */}
-          <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] uppercase tracking-wider">
-              <span>Technical Documentation</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--foreground)]">
-              Engineering Architecture &amp; Systems Design
+      <main className="pt-28 pb-20">
+        <div className="portfolio-container space-y-6 pb-10">
+          <div className="space-y-3 max-w-3xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent)]">
+              Technical Architecture
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">
+              Systems &amp; Frontend Engineering
             </h1>
-            <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-              A comprehensive breakdown of how Playground Web multiplexes real-time data, manages
-              multi-tenant relational schemas, and executes RAG vector retrieval pipelines.
+            <p className="text-base text-[var(--muted)] leading-relaxed">
+              Practical architecture notes covering real-time collaboration protocols, build migrations, microfrontend patterns, and the runnable interactive workspace hosted alongside this portfolio.
             </p>
           </div>
         </div>
 
-        {/* Architecture Visualizer & Principles */}
         <EngineeringSection />
+        <TechStackSection />
+        <PlaygroundSection />
 
-        {/* Labs */}
-        <EngineeringLabs />
-
-        {/* System Highlights */}
-        <SystemHighlights />
-
-        {/* Call to action */}
         <div className="portfolio-container pt-12">
-          <div className="p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl shadow-black/10">
+          <div className="p-6 sm:p-8 rounded-xl border border-[var(--border)] bg-[var(--card)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-1.5">
-              <h2 className="text-xl font-bold text-[var(--foreground)]">
-                Ready to test the architecture live?
+              <h2 className="text-lg sm:text-xl font-bold text-[var(--foreground)]">
+                Explore the Interactive Workspace
               </h2>
               <p className="text-sm text-[var(--muted)]">
-                Sign in and launch the collaborative workspace to observe WebSocket multiplexing in real time.
+                Sign in to launch the Kanban board, team chat, paper editor, whiteboard, and GitHub repository inspector.
               </p>
             </div>
 
             <Link
               href="/playground"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 dark:from-sky-500 dark:to-indigo-500 hover:from-sky-500 hover:to-indigo-500 dark:hover:from-sky-400 dark:hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-600/20 transition-all shrink-0 whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent)] hover:opacity-90 text-white font-semibold text-sm transition-opacity shrink-0 whitespace-nowrap"
             >
-              <IconZap className="w-4 h-4" />
-              <span>Launch Playground Workspace</span>
+              <span>Open Playground</span>
+              <IconArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

@@ -96,7 +96,6 @@ export default function EngineeringSection() {
         {/* Section Header */}
         <div className="max-w-3xl space-y-3 mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] uppercase tracking-wider">
-            <span>05.</span>
             <span>Engineering Principles</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">

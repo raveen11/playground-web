@@ -2,157 +2,139 @@
 
 import Link from "next/link";
 import {
-  IconLayers,
+  IconArrowRight,
   IconCode,
-  IconSparkles,
-  IconFolder,
-  IconArrowUpRight,
-  IconActivity,
-} from "./Icons";
+  IconFileText,
+  IconLayers,
+  IconNetwork,
+  IconTerminal,
+  IconUsers,
+} from "@/components/portfolio/Icons";
+
+const DEMOS = [
+  {
+    icon: IconLayers,
+    title: "Multiplayer Kanban Board",
+    route: "/playground/kanban",
+    description:
+      "Real-time drag-and-drop task management workspace demonstrating optimistic updates, column workflows, and live synchronization.",
+    tags: ["WebSocket", "State Sync", "Kanban"],
+  },
+  {
+    icon: IconUsers,
+    title: "Real-Time Team Chat",
+    route: "/playground/chat",
+    description:
+      "Dedicated channel messaging interface reflecting production event-driven team communication architecture.",
+    tags: ["Live Messaging", "Presence", "Channels"],
+  },
+  {
+    icon: IconFileText,
+    title: "Collaborative Paper Editor",
+    route: "/playground/paper",
+    description:
+      "Google Docs-inspired block document authoring workspace built with structured formatting and persistent drafts.",
+    tags: ["Rich Editor", "Document Model", "TypeScript"],
+  },
+  {
+    icon: IconCode,
+    title: "Interactive Code Whiteboard",
+    route: "/playground/whiteboard",
+    description:
+      "Spatial canvas combining runnable code nodes and visual architecture workflows inside an interactive workspace.",
+    tags: ["Canvas", "Node Graph", "React"],
+  },
+  {
+    icon: IconTerminal,
+    title: "Document & Markdown Lab",
+    route: "/playground/document",
+    description:
+      "Clean technical writing environment for system specs, engineering notes, and synchronized workspace files.",
+    tags: ["Docs", "Markdown", "Next.js"],
+  },
+  {
+    icon: IconNetwork,
+    title: "GitHub Repository Inspector",
+    route: "/playground/repositories",
+    description:
+      "Connect and inspect tracked repositories with tabbed commit histories, pull requests, and codebase views.",
+    tags: ["GitHub API", "Commits & PRs", "Tabs"],
+  },
+];
 
 export default function PlaygroundSection() {
-  const interactiveModules = [
-    {
-      title: "Multiplayer Kanban & Workspace",
-      category: "Realtime Collaboration",
-      description:
-        "Full collaborative workspace featuring real-time drag-and-drop boards, multi-user presence cursors, instant chat with typing indicators, and shared scratchpad documents.",
-      route: "/playground/kanban",
-      badge: "WebSocket Hub",
-      accentBorder: "hover:border-sky-500/50",
-      icon: <IconLayers className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
-      actionText: "Open Kanban Workspace",
-      features: ["Drag & Drop Cards", "Live Presence List", "Room Chat", "Paper Doc"],
-    },
-    {
-      title: "Collaborative Code Canvas",
-      category: "Visual Developer Tool",
-      description:
-        "Infinite node canvas built on React Flow with embedded multi-language Monaco editors. Write code collaboratively, arrange architectural nodes, and import local codebases.",
-      route: "/playground/whiteboard",
-      badge: "React Flow + Monaco",
-      accentBorder: "hover:border-emerald-500/50",
-      icon: <IconCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
-      actionText: "Launch Code Canvas",
-      features: ["Infinite Zoom/Pan", "Monaco Syntax", "Live Sync", "Node Palette"],
-    },
-    {
-      title: "RAG Document Intelligence",
-      category: "AI & Vector Search",
-      description:
-        "Interactive document knowledge base. Upload technical specifications and markdown guides, query with natural language, and retrieve AI answers grounded in your documentation.",
-      route: "/playground/document",
-      badge: "OpenAI + Vector RAG",
-      accentBorder: "hover:border-purple-500/50",
-      icon: <IconSparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
-      actionText: "Explore Document RAG",
-      features: ["File Vectorization", "Semantic Search", "Context QA", "Markdown View"],
-    },
-    {
-      title: "Project Folder Importer",
-      category: "AST & File System",
-      description:
-        "Import directory trees from your local machine via the File System Access API. Parses folder hierarchies and generates interactive visual node trees.",
-      route: "/playground/importer",
-      badge: "File System API",
-      accentBorder: "hover:border-amber-500/50",
-      icon: <IconFolder className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-      actionText: "Try Folder Importer",
-      features: ["Local File Access", "Recursive Tree AST", "File Preview", "Node Graphs"],
-    },
-    {
-      title: "Multiplayer Card Match Lab",
-      category: "Realtime State Machine",
-      description:
-        "Turn-based multiplayer card room testing synchronized room lobbies, live player presence, server-relayed actions, and deterministic pile resolution.",
-      route: "/playground/game",
-      badge: "WebSocket Room Engine",
-      accentBorder: "hover:border-rose-500/50",
-      icon: <IconActivity className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
-      actionText: "Launch Game Lobby",
-      features: ["Lobby Rooms", "Turn Rules", "Live Presence", "Deck Sync"],
-    },
-  ];
-
   return (
-    <section id="playground" className="py-20 border-t border-[var(--border)] relative bg-[var(--surface)]">
+    <section
+      id="playground"
+      className="py-20 sm:py-24 border-b border-[var(--border)] bg-[var(--surface)]"
+    >
       <div className="portfolio-container">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3 max-w-3xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] uppercase tracking-wider">
-              <span>06.</span>
-              <span>Interactive Engineering Laboratory</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">
-              Explore My Playground
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              An interactive environment where I experiment with realtime collaboration, editors,
-              AI retrieval, data synchronization, and full-stack systems. Sign in to launch any live workspace module.
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] mb-2">
+              Interactive Engineering Demos
             </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+              Try Live Workspace Modules
+            </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-600/30 dark:border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono shrink-0 self-start lg:self-auto">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
-            <span>Auth-Protected Live Sandbox</span>
-          </div>
+          <Link
+            href="/playground"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 text-xs font-semibold shadow-sm transition-colors shrink-0 self-start sm:self-auto"
+          >
+            <span>Launch Full Workspace</span>
+            <IconArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        {/* Playground Interactive Modules Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {interactiveModules.map((item) => (
-            <div
-              key={item.title}
-              className={`group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 ${item.accentBorder} hover:bg-[var(--card-hover)] transition-all flex flex-col justify-between shadow-lg shadow-black/10`}
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-                    {item.icon}
-                  </div>
-                  <span className="text-[11px] font-mono px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] whitespace-nowrap">
-                    {item.badge}
-                  </span>
-                </div>
+        <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mb-8 leading-relaxed">
+          In addition to commercial production work, this portfolio includes an interactive full-stack workspace you can sign into and test directly in the browser.
+        </p>
 
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] mb-1">
-                    {item.category}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {DEMOS.map((demo) => {
+            const Icon = demo.icon;
+            return (
+              <Link
+                key={demo.route}
+                href={demo.route}
+                className="card-elevated group rounded-2xl p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)]">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[11px] font-mono text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors">
+                      {demo.route}
+                    </span>
                   </div>
-                  <h3 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
-                    {item.title}
+
+                  <h3 className="text-base font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                    {demo.title}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
-                    {item.description}
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">
+                    {demo.description}
                   </p>
                 </div>
 
-                {/* Features list */}
-                <div className="grid grid-cols-2 gap-2 pt-2">
-                  {item.features.map((feat) => (
-                    <span
-                      key={feat}
-                      className="text-xs font-mono text-[var(--muted)] flex items-center gap-1.5"
-                    >
-                      <span className="text-[var(--accent)]">•</span> {feat}
-                    </span>
-                  ))}
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)]">
+                  <div className="flex flex-wrap gap-1.5">
+                    {demo.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--surface)] border border-[var(--border)] text-[var(--muted)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <IconArrowRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all shrink-0" />
                 </div>
-              </div>
-
-              {/* Action Button */}
-              <div className="pt-6 mt-5 border-t border-[var(--border)]">
-                <Link
-                  href={item.route}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600/10 dark:bg-sky-500/15 border border-sky-600/30 dark:border-sky-500/30 text-sm font-semibold text-sky-700 dark:text-sky-300 hover:bg-gradient-to-r hover:from-sky-600 hover:to-indigo-600 dark:hover:from-sky-500 dark:hover:to-indigo-500 hover:text-white hover:border-transparent transition-all whitespace-nowrap"
-                >
-                  <span>{item.actionText}</span>
-                  <IconArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -20,28 +20,29 @@ const literata = Literata({
 });
 
 export const metadata: Metadata = {
-  title: "Raveen Neupane — Frontend / Full-Stack Engineer",
+  title: "Rabin Neupane — Cloud / Frontend Engineer",
   description:
-    "Personal portfolio and interactive engineering playground of Raveen Neupane. Specializing in React, Next.js, TypeScript, Node.js, realtime systems, and AI/RAG architectures.",
+    "Portfolio of Rabin Neupane, Cloud / Frontend Engineer at Ekbana Solutions with 6+ years of experience building scalable React, Next.js, TypeScript, real-time MQTT/WebRTC, and AI workflow applications.",
   keywords: [
-    "Raveen Neupane",
+    "Rabin Neupane",
+    "Cloud Engineer",
     "Frontend Engineer",
-    "Full-Stack Engineer",
+    "Ekbana Solutions",
+    "Treeleaf Technologies",
     "React",
     "Next.js",
     "TypeScript",
-    "Node.js",
-    "WebSockets",
-    "Realtime Systems",
-    "RAG",
-    "PostgreSQL",
-    "Prisma",
+    "Redux",
+    "Zustand",
+    "TanStack Query",
+    "MQTT",
+    "WebRTC",
   ],
-  authors: [{ name: "Raveen Neupane" }],
+  authors: [{ name: "Rabin Neupane" }],
   openGraph: {
-    title: "Raveen Neupane — Frontend / Full-Stack Engineer",
+    title: "Rabin Neupane — Cloud / Frontend Engineer",
     description:
-      "Personal portfolio and interactive engineering playground exploring realtime collaboration, code editing, and AI/RAG architectures.",
+      "Cloud / Frontend Engineer at Ekbana Solutions. Building scalable React, Next.js, TypeScript, real-time collaboration, and AI workflow platforms.",
     type: "website",
     locale: "en_US",
   },

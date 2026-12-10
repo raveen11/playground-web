@@ -1,145 +1,154 @@
 "use client";
 
-import { useState } from "react";
+import {
+  IconCode,
+  IconDatabase,
+  IconServer,
+  IconTerminal,
+} from "@/components/portfolio/Icons";
+
+const SKILL_GROUPS = [
+  {
+    icon: IconCode,
+    accentClass: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20",
+    title: "Frontend & Architecture",
+    items: [
+      "ReactJS",
+      "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Redux (Thunk / Saga / Toolkit)",
+      "Zustand",
+      "React Query (TanStack)",
+      "Context API & Hooks",
+      "React Native",
+      "Microfrontend Architecture",
+      "Material UI & Ant Design",
+      "Bootstrap, HTML5 & CSS3",
+    ],
+  },
+  {
+    icon: IconTerminal,
+    accentClass: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+    title: "Real-Time, Desktop & AI",
+    items: [
+      "MQTT Messaging",
+      "Google Protobuf",
+      "WebRTC & Janus Call",
+      "ElectronJS Desktop Apps",
+      "Tauri Desktop Apps",
+      "AI Agent Workflow Builders",
+      "Embeddable AI Chat Plugins",
+      "Collaborative Paper Editors",
+      "Vite & CRA Migration",
+    ],
+  },
+  {
+    icon: IconDatabase,
+    accentClass: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+    title: "Backend & Databases",
+    items: [
+      "Node.js (Basics)",
+      "REST API & Spring Integration",
+      "MongoDB",
+      "MySQL",
+      "PostgreSQL / Prisma",
+      "OOP Design Patterns",
+    ],
+  },
+  {
+    icon: IconServer,
+    accentClass: "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+    title: "Cloud, Tooling & Testing",
+    items: [
+      "AWS (Basics)",
+      "Docker (Familiar)",
+      "Git & GitHub",
+      "Jest",
+      "React Testing Library",
+      "Netlify & Heroku",
+      "Jira & Slack",
+    ],
+  },
+];
 
 export default function TechStackSection() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-
-  const stackCategories = [
-    {
-      category: "Frontend & UI",
-      description: "Building reactive, accessible, and high-performance interfaces",
-      accent: "text-sky-600 dark:text-sky-400",
-      items: [
-        { name: "React 19", level: "Core" },
-        { name: "Next.js 15", level: "Core" },
-        { name: "TypeScript", level: "Core" },
-        { name: "Tailwind CSS", level: "Core" },
-        { name: "React Flow", level: "Canvas" },
-        { name: "Monaco Editor", level: "Editor" },
-      ],
-    },
-    {
-      category: "Backend & Realtime",
-      description: "Constructing robust server routers, APIs, and event multiplexers",
-      accent: "text-emerald-600 dark:text-emerald-400",
-      items: [
-        { name: "Node.js", level: "Core" },
-        { name: "Express 5", level: "Core" },
-        { name: "WebSockets (ws)", level: "Core" },
-        { name: "REST APIs", level: "Core" },
-        { name: "Zod Validation", level: "Schema" },
-        { name: "JWT & Cookie Auth", level: "Security" },
-      ],
-    },
-    {
-      category: "Database & Storage",
-      description: "Data modeling, schema migrations, and client-side persistence",
-      accent: "text-indigo-600 dark:text-indigo-400",
-      items: [
-        { name: "PostgreSQL", level: "Relational" },
-        { name: "Prisma ORM", level: "Migrations" },
-        { name: "Supabase", level: "Cloud DB" },
-        { name: "IndexedDB", level: "Local Cache" },
-      ],
-    },
-    {
-      category: "AI & Vector Search",
-      description: "Grounding LLMs with real developer documentation & context",
-      accent: "text-purple-600 dark:text-purple-400",
-      items: [
-        { name: "OpenAI API", level: "LLM" },
-        { name: "pgvector Embeddings", level: "Search" },
-        { name: "RAG Pipelines", level: "Context" },
-        { name: "Markdown GFM", level: "Parser" },
-      ],
-    },
-    {
-      category: "Tooling & DevOps",
-      description: "Monorepo management, automated testing, and CI/CD workflows",
-      accent: "text-amber-600 dark:text-amber-400",
-      items: [
-        { name: "pnpm Workspaces", level: "Monorepo" },
-        { name: "Jest & Testing Lib", level: "Unit Tests" },
-        { name: "Git & GitHub", level: "VCS" },
-        { name: "GitHub Actions", level: "CI/CD" },
-        { name: "Docker", level: "Containers" },
-        { name: "ESLint & Prettier", level: "Quality" },
-      ],
-    },
-  ];
-
-  const filterLabels = ["All", ...stackCategories.map((c) => c.category)];
-  const visibleCategories =
-    selectedCategory === "All"
-      ? stackCategories
-      : stackCategories.filter((c) => c.category === selectedCategory);
-
   return (
-    <section id="tech-stack" className="py-20 border-t border-[var(--border)] relative">
-      <div className="portfolio-container">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] uppercase tracking-wider">
-              <span>09.</span>
-              <span>Technologies &amp; Tools</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">
-              Technical Stack
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              Technologies, libraries, and protocols I use to build scalable, type-safe full-stack software.
+    <section
+      id="skills"
+      className="py-20 sm:py-24 border-b border-[var(--border)] bg-[var(--background)]"
+    >
+      <div className="portfolio-container space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] mb-2">
+              Technical Toolkit
             </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+              Skills &amp; Education
+            </h2>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {filterLabels.map((label) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => setSelectedCategory(label)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border transition-all whitespace-nowrap ${
-                  selectedCategory === label
-                    ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]"
-                    : "border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <p className="text-sm text-[var(--muted)] max-w-md">
+            Core languages, state managers, real-time protocols, cloud tooling, and testing libraries used in production.
+          </p>
         </div>
 
-        {/* Stack Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleCategories.map((cat) => (
-            <div
-              key={cat.category}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-5 hover:border-[var(--accent-border)] hover:bg-[var(--card-hover)] transition-all flex flex-col justify-between shadow-sm"
-            >
-              <div className="space-y-2">
-                <h3 className={`text-base font-bold font-mono ${cat.accent}`}>
-                  {cat.category}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
-                  {cat.description}
-                </p>
-              </div>
-
-              <div className="pt-2 flex flex-wrap gap-2">
-                {cat.items.map((tech) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {SKILL_GROUPS.map((group) => {
+            const Icon = group.icon;
+            return (
+              <div
+                key={group.title}
+                className="card-elevated rounded-2xl p-5 space-y-4 hover:-translate-y-0.5"
+              >
+                <div className="flex items-center gap-3 pb-3 border-b border-[var(--border-subtle)]">
                   <div
-                    key={tech.name}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-mono"
+                    className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${group.accentClass}`}
                   >
-                    <span className="text-[var(--foreground)] font-semibold">{tech.name}</span>
-                    <span className="text-[10px] text-[var(--muted-dark)]">• {tech.level}</span>
+                    <Icon className="w-4 h-4" />
                   </div>
-                ))}
+                  <h3 className="text-sm font-bold text-[var(--foreground)]">
+                    {group.title}
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)]/90"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
+            );
+          })}
+        </div>
+
+        {/* Academic Education Card */}
+        <div className="card-elevated rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              TU
             </div>
-          ))}
+            <div className="space-y-1">
+              <p className="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">
+                Education
+              </p>
+              <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
+                Bachelor in Computer Science and Information Technology (BSc CSIT)
+              </h3>
+              <p className="text-sm text-[var(--muted)]">
+                Tribhuwan University &middot; Kathmandu, Nepal
+              </p>
+            </div>
+          </div>
+
+          <span className="px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs font-mono font-semibold text-[var(--foreground)] shrink-0 self-start sm:self-center">
+            2016 — 2021
+          </span>
         </div>
       </div>
     </section>

@@ -5,16 +5,16 @@ import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import TechStackSection from "@/components/portfolio/TechStackSection";
 
 export const metadata = {
-  title: "About — Raveen Neupane",
+  title: "About — Rabin Neupane",
   description:
-    "Engineering background, experience as Software Engineer & Frontend Team Lead at Treeleaf, and technical philosophy.",
+    "Background, work history at Ekbana Solutions, Treeleaf Technologies, Asterdio Inc., and technical expertise of Rabin Neupane.",
 };
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <Navbar />
-      <main className="pt-32 pb-20">
+      <main className="pt-20">
         <AboutSection />
         <ExperienceSection />
         <TechStackSection />

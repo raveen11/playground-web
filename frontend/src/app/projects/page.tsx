@@ -1,21 +1,21 @@
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
-import FeaturedProject from "@/components/portfolio/FeaturedProject";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
+import PlaygroundSection from "@/components/portfolio/PlaygroundSection";
 
 export const metadata = {
-  title: "Projects & Engineering Case Studies — Raveen Neupane",
+  title: "Projects — Rabin Neupane",
   description:
-    "Engineering case studies, realtime applications, code canvas, and developer tools built by Raveen Neupane.",
+    "Production SaaS, AI automation, real-time collaboration, and eCommerce platforms engineered by Rabin Neupane.",
 };
 
 export default function ProjectsPage() {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <Navbar />
-      <main className="pt-32 pb-20">
-        <FeaturedProject />
+      <main className="pt-20">
         <ProjectsSection />
+        <PlaygroundSection />
       </main>
       <Footer />
     </div>
